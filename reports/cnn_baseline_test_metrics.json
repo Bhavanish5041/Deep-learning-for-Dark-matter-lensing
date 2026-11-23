@@ -1,0 +1,38 @@
+{
+  "dataset_summary": {
+    "train_candidates": 182,
+    "train_positives": 7,
+    "train_negatives": 175,
+    "val_candidates": 40,
+    "test_candidates": 38,
+    "test_positives": 1,
+    "test_negatives": 37
+  },
+  "best_epoch": 5,
+  "best_val_loss": 0.23775050044059753,
+  "test_loss": 0.17893548185626665,
+  "test_metrics": {
+    "confusion_matrix": [
+      [
+        37,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "tn": 37,
+    "fp": 0,
+    "fn": 1,
+    "tp": 0,
+    "accuracy": 0.9736842105263158,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.21621621621621623,
+    "pr_auc": 0.03333333333333333,
+    "threshold": 0.5
+  },
+  "statistical_limitation_warning": "CRITICAL TEST STATISTICAL UNCERTAINTY NOTICE:\n  The test set contains ONLY 1 positive lens candidate (and 37 candidate negatives).\n  Because N_pos = 1, recall can only be 0.0 or 1.0 (a single error changes recall by 100%).\n  ROC-AUC and PR-AUC depend entirely on the relative ranking of this single positive.\n  These test results serve strictly to verify pipeline correctness and must NOT be\n  interpreted as a statistically robust or scientifically meaningful performance benchmark."
+}

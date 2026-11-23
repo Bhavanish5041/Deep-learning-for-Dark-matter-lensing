@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obs-950: #040711;
+  --color-obs-900: #080d1a;
+  --color-obs-850: #0d1424;
+  --color-obs-800: #141d33;
+  --color-obs-700: #1e2b47;
+  --color-obs-600: #2d3d61;
+  --color-obs-500: #475a85;
+
+  --color-gold-400: #e2ba54;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b08d23;
+  --color-gold-glow: rgba(212, 175, 55, 0.15);
+
+  --color-arc-blue: #38bdf8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #040711;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #040711;
+    color: #cbd5e1;
+    selection-background-color: #d4af37;
+    selection-color: #040711;
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.3);
+    color: #f8fafc;
+  }
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040711;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2b47;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Starlight and astronomical grid background texture */
+.cosmic-grid {
+  background-image: 
+    radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px, 80px 80px;
+  background-position: 0 0, 40px 40px;
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3) 20%, rgba(212, 175, 55, 0.3) 80%, transparent);
+}
+
+.editorial-rule-subtle {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08) 15%, rgba(255, 255, 255, 0.08) 85%, transparent);
+}

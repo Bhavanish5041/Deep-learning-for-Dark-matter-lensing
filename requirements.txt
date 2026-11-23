@@ -1,0 +1,17 @@
+# Core Astronomy and Scientific Computing
+astropy>=8.0.0
+numpy>=2.0.0
+scipy<1.18.0,>=1.17.0
+pandas>=3.0.0
+scikit-learn>=1.5.0
+matplotlib>=3.10.0
+
+# Deep Learning
+torch>=2.0.0
+torchvision
+
+# Gravitational Lensing Simulation (Phase 1+)
+lenstronomy>=1.14.3
+
+# Testing and Development
+pytest>=9.0.0

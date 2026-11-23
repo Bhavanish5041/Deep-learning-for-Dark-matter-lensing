@@ -1,0 +1,340 @@
+{
+  "model_architecture": {
+    "model_type": "ResNet18",
+    "total_parameters": 11183297,
+    "trainable_parameters": 11183297,
+    "weights": null,
+    "dropout": 0.3
+  },
+  "dataset_summary": {
+    "train_candidates": 182,
+    "train_positives": 7,
+    "train_negatives": 175,
+    "val_candidates": 40,
+    "test_candidates": 38,
+    "test_positives": 1,
+    "test_negatives": 37
+  },
+  "training_configuration": {
+    "epochs": 10,
+    "batch_size": 16,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "clip_grad_norm": 1.0,
+    "patience": 3,
+    "imbalance_strategy": "class_weighted",
+    "pos_weight": 25.0,
+    "seed": 42,
+    "runtime_seconds": 97.1
+  },
+  "best_epoch": 4,
+  "best_val_loss": 0.22300544381141663,
+  "test_loss": 0.09350477314243714,
+  "test_metrics": {
+    "confusion_matrix": [
+      [
+        37,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "tn": 37,
+    "fp": 0,
+    "fn": 1,
+    "tp": 0,
+    "accuracy": 0.9736842105263158,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.8108108108108107,
+    "pr_auc": 0.125,
+    "threshold": 0.5
+  },
+  "positive_candidate_evaluation": {
+    "candidate_id": "000728+012233",
+    "probability": 0.019418327137827873,
+    "logit": -3.921928644180298,
+    "rank_descending": 8,
+    "rank_ascending": 31,
+    "total_candidates": 38,
+    "negatives_scored_lower": 30,
+    "negatives_scored_equal": 0,
+    "negatives_scored_higher": 7,
+    "negatives_prob_mean": 0.012468942441046238,
+    "negatives_prob_median": 0.008290473371744156,
+    "negatives_prob_min": 0.000501396949402988,
+    "negatives_prob_max": 0.06334464251995087
+  },
+  "candidate_predictions": [
+    {
+      "candidate_id": "41649500460177432",
+      "true_label": 0,
+      "predicted_prob": 0.063345,
+      "logit": -2.69373,
+      "rank_descending": 1
+    },
+    {
+      "candidate_id": "41649500460177136",
+      "true_label": 0,
+      "predicted_prob": 0.05482,
+      "logit": -2.84733,
+      "rank_descending": 2
+    },
+    {
+      "candidate_id": "41649500460158858",
+      "true_label": 0,
+      "predicted_prob": 0.03768,
+      "logit": -3.24022,
+      "rank_descending": 3
+    },
+    {
+      "candidate_id": "40580779452937009",
+      "true_label": 0,
+      "predicted_prob": 0.033442,
+      "logit": -3.36393,
+      "rank_descending": 4
+    },
+    {
+      "candidate_id": "41645102413649275",
+      "true_label": 0,
+      "predicted_prob": 0.028367,
+      "logit": -3.53375,
+      "rank_descending": 5
+    },
+    {
+      "candidate_id": "42718225762358153",
+      "true_label": 0,
+      "predicted_prob": 0.023227,
+      "logit": -3.73895,
+      "rank_descending": 6
+    },
+    {
+      "candidate_id": "41645102413665842",
+      "true_label": 0,
+      "predicted_prob": 0.023085,
+      "logit": -3.7452,
+      "rank_descending": 7
+    },
+    {
+      "candidate_id": "000728+012233",
+      "true_label": 1,
+      "predicted_prob": 0.019418,
+      "logit": -3.92193,
+      "rank_descending": 8
+    },
+    {
+      "candidate_id": "40576381406414838",
+      "true_label": 0,
+      "predicted_prob": 0.016068,
+      "logit": -4.11475,
+      "rank_descending": 9
+    },
+    {
+      "candidate_id": "41649500460177119",
+      "true_label": 0,
+      "predicted_prob": 0.015936,
+      "logit": -4.1231,
+      "rank_descending": 10
+    },
+    {
+      "candidate_id": "41649500460160598",
+      "true_label": 0,
+      "predicted_prob": 0.015283,
+      "logit": -4.16562,
+      "rank_descending": 11
+    },
+    {
+      "candidate_id": "41645102413649482",
+      "true_label": 0,
+      "predicted_prob": 0.014664,
+      "logit": -4.20759,
+      "rank_descending": 12
+    },
+    {
+      "candidate_id": "40576381406414753",
+      "true_label": 0,
+      "predicted_prob": 0.013533,
+      "logit": -4.28898,
+      "rank_descending": 13
+    },
+    {
+      "candidate_id": "41649500460176873",
+      "true_label": 0,
+      "predicted_prob": 0.012642,
+      "logit": -4.35804,
+      "rank_descending": 14
+    },
+    {
+      "candidate_id": "42718225762358322",
+      "true_label": 0,
+      "predicted_prob": 0.011237,
+      "logit": -4.47722,
+      "rank_descending": 15
+    },
+    {
+      "candidate_id": "40580779452926783",
+      "true_label": 0,
+      "predicted_prob": 0.010407,
+      "logit": -4.55484,
+      "rank_descending": 16
+    },
+    {
+      "candidate_id": "41649500460160877",
+      "true_label": 0,
+      "predicted_prob": 0.009299,
+      "logit": -4.66854,
+      "rank_descending": 17
+    },
+    {
+      "candidate_id": "42718225762379010",
+      "true_label": 0,
+      "predicted_prob": 0.008896,
+      "logit": -4.71317,
+      "rank_descending": 18
+    },
+    {
+      "candidate_id": "42718225762376587",
+      "true_label": 0,
+      "predicted_prob": 0.008491,
+      "logit": -4.76025,
+      "rank_descending": 19
+    },
+    {
+      "candidate_id": "42718225762379286",
+      "true_label": 0,
+      "predicted_prob": 0.00829,
+      "logit": -4.78432,
+      "rank_descending": 20
+    },
+    {
+      "candidate_id": "40580779452924513",
+      "true_label": 0,
+      "predicted_prob": 0.006101,
+      "logit": -5.09319,
+      "rank_descending": 21
+    },
+    {
+      "candidate_id": "42718225762377308",
+      "true_label": 0,
+      "predicted_prob": 0.005226,
+      "logit": -5.24885,
+      "rank_descending": 22
+    },
+    {
+      "candidate_id": "41645102413650694",
+      "true_label": 0,
+      "predicted_prob": 0.005179,
+      "logit": -5.25801,
+      "rank_descending": 23
+    },
+    {
+      "candidate_id": "42718230057321296",
+      "true_label": 0,
+      "predicted_prob": 0.004699,
+      "logit": -5.3556,
+      "rank_descending": 24
+    },
+    {
+      "candidate_id": "41645102413665593",
+      "true_label": 0,
+      "predicted_prob": 0.004327,
+      "logit": -5.43844,
+      "rank_descending": 25
+    },
+    {
+      "candidate_id": "40580775157960777",
+      "true_label": 0,
+      "predicted_prob": 0.004142,
+      "logit": -5.48232,
+      "rank_descending": 26
+    },
+    {
+      "candidate_id": "41645102413666952",
+      "true_label": 0,
+      "predicted_prob": 0.003301,
+      "logit": -5.71028,
+      "rank_descending": 27
+    },
+    {
+      "candidate_id": "40580775157959322",
+      "true_label": 0,
+      "predicted_prob": 0.002451,
+      "logit": -6.00885,
+      "rank_descending": 28
+    },
+    {
+      "candidate_id": "40576377111448607",
+      "true_label": 0,
+      "predicted_prob": 0.002438,
+      "logit": -6.0143,
+      "rank_descending": 29
+    },
+    {
+      "candidate_id": "40580779452924473",
+      "true_label": 0,
+      "predicted_prob": 0.002315,
+      "logit": -6.06585,
+      "rank_descending": 30
+    },
+    {
+      "candidate_id": "40580775157971034",
+      "true_label": 0,
+      "predicted_prob": 0.002226,
+      "logit": -6.1052,
+      "rank_descending": 31
+    },
+    {
+      "candidate_id": "41645102413665126",
+      "true_label": 0,
+      "predicted_prob": 0.002173,
+      "logit": -6.12961,
+      "rank_descending": 32
+    },
+    {
+      "candidate_id": "40580775157970918",
+      "true_label": 0,
+      "predicted_prob": 0.001766,
+      "logit": -6.33724,
+      "rank_descending": 33
+    },
+    {
+      "candidate_id": "41645102413665841",
+      "true_label": 0,
+      "predicted_prob": 0.00175,
+      "logit": -6.34614,
+      "rank_descending": 34
+    },
+    {
+      "candidate_id": "40576381406428743",
+      "true_label": 0,
+      "predicted_prob": 0.001638,
+      "logit": -6.41293,
+      "rank_descending": 35
+    },
+    {
+      "candidate_id": "40576377111461199",
+      "true_label": 0,
+      "predicted_prob": 0.001326,
+      "logit": -6.62452,
+      "rank_descending": 36
+    },
+    {
+      "candidate_id": "40576381406427712",
+      "true_label": 0,
+      "predicted_prob": 0.00108,
+      "logit": -6.82963,
+      "rank_descending": 37
+    },
+    {
+      "candidate_id": "40580775157969050",
+      "true_label": 0,
+      "predicted_prob": 0.000501,
+      "logit": -7.59761,
+      "rank_descending": 38
+    }
+  ],
+  "statistical_limitation_warning": "CRITICAL TEST STATISTICAL UNCERTAINTY NOTICE:\n  The test set contains ONLY 1 positive lens candidate (and 37 candidate negatives).\n  Because N_pos = 1, recall can only be 0.0 or 1.0 (a single error changes recall by 100%).\n  ROC-AUC and PR-AUC depend entirely on the relative ranking of this single positive.\n  These test results serve strictly to verify pipeline correctness and must NOT be\n  interpreted as a statistically robust or scientifically meaningful performance benchmark."
+}
