@@ -9,6 +9,10 @@ from src.models.resnet18_baseline import (
     ResNet18Baseline,
     build_resnet18_baseline,
 )
+from src.models.equivariant_cnn import (
+    D4EquivariantResNet,
+    build_equivariant_cnn,
+)
 
 __all__ = [
     "CompactResNet",
@@ -16,5 +20,7 @@ __all__ = [
     "build_cnn_baseline",
     "ResNet18Baseline",
     "build_resnet18_baseline",
+    "D4EquivariantResNet",
+    "build_equivariant_cnn",
 ]
 
