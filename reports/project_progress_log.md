@@ -46,6 +46,7 @@ This is a living log tracking all datasets, code modules, bug fixes, test runs, 
 - `src/training/train_domain_adaptation.py` — Controlled 10″×10″ FOV-alignment + UDA (DANN+MMD) cross-survey training & evaluation pipeline.
 - `src/training/search_eclipse_grade_c.py` — Blind scoring & ranking of all `9,010` ECLIPSE Grade C ("possible lens") cutouts using `D4EquivariantResNet`.
 - `src/models/lens_vit.py` — Compact Convolutional Vision Transformer (`LensViT`, `642,114` params) with convolutional tokenizer, multi-head self-attention, attention pooling, and MC-Dropout uncertainty estimation (`tests/test_lens_vit.py`: `2 passed`).
+- `src/training/evaluate_uncertainty.py` — MC-Dropout epistemic uncertainty triage evaluation across Legacy DR10 and ECLIPSE DR1 (`reports/mc_dropout_uncertainty.json`).
 - Full test suite verified: `.venv/bin/pytest tests -q` → **`173 passed`** (`16.39s`) + **`2 passed`** in `tests/test_lens_vit.py`.
 - `tests/test_survey_manifests.py`, `tests/test_survey_dataset.py`, & `tests/test_equivariant_cnn.py` — **7 passing tests** verifying zero spatial/tile leakage, dataset/normalizer behavior, and exact $D_4$ invariance across all 8 dihedral elements (`atol=1e-4`).
 
@@ -85,6 +86,7 @@ This is a living log tracking all datasets, code modules, bug fixes, test runs, 
 | `CompactResNet + D4` | 702,433 | 0.36849 (Ep 5) | 0.7726 | 0.9449 | 0.9231 | `2197 / 290 / 76 / 86` | `reports/eclipse_compact_resnet_d4_metrics.json` |
 | `ResNet18Baseline + D4` | 11,183,297 | 0.39289 (Ep 8) | 0.8128 | 0.9594 | 0.9149 | `2079 / 193 / 194 / 183` | `reports/eclipse_resnet18_d4_metrics.json` |
 | **`D4EquivariantResNet` (`base=16`, No Aug)** | **1,386,833** | **0.29776 (Ep 13)** | **0.8981** | **0.9808** | **0.9251** | **`2076 / 139 / 197 / 237`** | `reports/eclipse_d4_equivariant_metrics.json` |
+| `LensViT + D4` (Conv-Attention, Scratch) | 642,114 | 0.45727 (Ep 6) | 0.7365 | 0.9390 | 0.9038 | `2094 / 267 / 179 / 109` | `reports/eclipse_lens_vit_d4_metrics.json` |
 
 - **Key Finding:** On real morphological contaminants (Grade X systems that fooled 5 ECLIPSE ML networks + Space Warps), **`D4EquivariantResNet` decisively outperformed both standard CNNs**, achieving `0.8981` ROC-AUC (`+0.1255` over `CompactResNet+D4`, `+0.0853` over `ResNet-18+D4`) and cutting Grade X false positives from `290` down to `139` with `8×` fewer parameters than `ResNet-18`.
 - **Scientific & Threshold Analysis (`reports/eclipse_scientific_analysis.json`, `reports/figures/eclipse_contaminant_and_completeness.png`):**
@@ -119,6 +121,10 @@ This is a living log tracking all datasets, code modules, bug fixes, test runs, 
 ### F. ECLIPSE Grade C Candidate Search (`9,010` Systems, `reports/eclipse_grade_c_summary.json`)
 - Scored all `9,010` unconfirmed Grade C cutouts with `D4EquivariantResNet`: **`3,114`** scored $\ge 0.90$, **`4,340`** $\ge 0.75$, and **`5,537`** $\ge 0.50$ (`median P = 0.7185`; correlation with ECLIPSE `Ensemble_score` = `0.3742`).
 - Top candidates (`EUCL-DR1-L015562`, `EUCL-DR1-L023978`, `EUCL-DR1-L017578`, `EUCL-DR1-L005506`) all scored `P > 0.9995` with independent `Ensemble_score > 0.96` and `SWC_score > 0.999` (montage saved to `reports/figures/eclipse_top_grade_c_candidates.png`).
+
+### G. MC-Dropout Uncertainty Triage (`LensViT`, 10 Passes, `reports/mc_dropout_uncertainty.json`)
+- **Legacy DR10 (`n=363`):** Epistemic uncertainty (`std_prob`) on errors (`0.0672`) is **$3.45\times$ higher** than on correct predictions (`0.0195`); retaining the most confident 80% raises accuracy from **`86.78% → 93.45%`** (`+6.67%`).
+- **ECLIPSE DR1 (`n=2,649`):** Epistemic uncertainty on errors (`0.0409`) exceeds correct predictions (`0.0342`); retaining the most confident 80% raises accuracy from **`83.65% → 86.93%`** (`+3.27%`).
 
 ---
 

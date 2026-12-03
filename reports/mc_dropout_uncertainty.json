@@ -1,0 +1,26 @@
+{
+  "legacy_lens_vit_d4": {
+    "total": 363,
+    "mean_epistemic_std_correct": 0.01948,
+    "mean_epistemic_std_errors": 0.06717,
+    "mean_epistemic_std_tp": 0.02793,
+    "mean_epistemic_std_tn": 0.01331,
+    "mean_epistemic_std_fp": 0.0442,
+    "mean_epistemic_std_fn": 0.07046,
+    "accuracy_100pct": 0.8678,
+    "accuracy_confident_80pct": 0.9345,
+    "selective_gain": 0.0667
+  },
+  "eclipse_lens_vit_d4": {
+    "total": 2649,
+    "mean_epistemic_std_correct": 0.03419,
+    "mean_epistemic_std_errors": 0.0409,
+    "mean_epistemic_std_tp": 0.03358,
+    "mean_epistemic_std_tn": 0.04708,
+    "mean_epistemic_std_fp": 0.0383,
+    "mean_epistemic_std_fn": 0.04547,
+    "accuracy_100pct": 0.8365,
+    "accuracy_confident_80pct": 0.8693,
+    "selective_gain": 0.0327
+  }
+}
