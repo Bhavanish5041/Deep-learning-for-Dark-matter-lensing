@@ -30,6 +30,7 @@ from sklearn.metrics import (
 from src.data.survey_dataset import get_survey_dataloaders
 from src.models.cnn_baseline import build_cnn_baseline
 from src.models.equivariant_cnn import build_equivariant_cnn
+from src.models.lens_vit import build_lens_vit
 from src.models.resnet18_baseline import build_resnet18_baseline
 
 
@@ -129,8 +130,10 @@ def train_survey_model(
         model = build_resnet18_baseline(in_channels=3, dropout=0.3).to(device)
     elif arch == "equivariant":
         model = build_equivariant_cnn(in_channels=3, base_channels=base_channels, dropout=0.3).to(device)
+    elif arch == "vit":
+        model = build_lens_vit(in_channels=3, dropout=0.2).to(device)
     else:
-        raise ValueError(f"Unsupported arch '{arch}'. Choose 'compact', 'resnet18', or 'equivariant'.")
+        raise ValueError(f"Unsupported arch '{arch}'. Choose 'compact', 'resnet18', 'equivariant', or 'vit'.")
 
     train_criterion = nn.BCEWithLogitsLoss(
         pos_weight=torch.tensor([pos_weight_val], dtype=torch.float32, device=device)
@@ -259,7 +262,7 @@ def main() -> None:
         type=Path,
         default=Path("data/legacy_survey/manifests/legacy_dataset_manifest.csv"),
     )
-    parser.add_argument("--arch", choices=["compact", "resnet18", "equivariant"], default="compact")
+    parser.add_argument("--arch", choices=["compact", "resnet18", "equivariant", "vit"], default="compact")
     parser.add_argument("--epochs", type=int, default=12)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--lr", type=float, default=5e-4)

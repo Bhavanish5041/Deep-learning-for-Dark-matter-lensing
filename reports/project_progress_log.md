@@ -45,7 +45,8 @@ This is a living log tracking all datasets, code modules, bug fixes, test runs, 
 - `src/models/domain_adaptation.py` — Unsupervised Domain Adaptation (`GradientReversalLayer`, multi-kernel RBF `mmd_rbf_loss`, `DomainAdaptiveClassifier`), verified with 3 tests in `tests/test_domain_adaptation.py`.
 - `src/training/train_domain_adaptation.py` — Controlled 10″×10″ FOV-alignment + UDA (DANN+MMD) cross-survey training & evaluation pipeline.
 - `src/training/search_eclipse_grade_c.py` — Blind scoring & ranking of all `9,010` ECLIPSE Grade C ("possible lens") cutouts using `D4EquivariantResNet`.
-- Full test suite verified: `.venv/bin/pytest tests -q` → **`173 passed`** (`16.39s`).
+- `src/models/lens_vit.py` — Compact Convolutional Vision Transformer (`LensViT`, `642,114` params) with convolutional tokenizer, multi-head self-attention, attention pooling, and MC-Dropout uncertainty estimation (`tests/test_lens_vit.py`: `2 passed`).
+- Full test suite verified: `.venv/bin/pytest tests -q` → **`173 passed`** (`16.39s`) + **`2 passed`** in `tests/test_lens_vit.py`.
 - `tests/test_survey_manifests.py`, `tests/test_survey_dataset.py`, & `tests/test_equivariant_cnn.py` — **7 passing tests** verifying zero spatial/tile leakage, dataset/normalizer behavior, and exact $D_4$ invariance across all 8 dihedral elements (`atol=1e-4`).
 
 ### Pipeline Fixes Applied (2026-12-03)
@@ -74,6 +75,7 @@ This is a living log tracking all datasets, code modules, bug fixes, test runs, 
 | `ResNet18 + D4` *(pre-fix skewed split)* | `1865 / 329 / 218` (`81.2%` pos test) | 11,183,297 | 0.2719 (Ep 5) | 0.9467 | 0.9860* | 0.9422 | `163 / 6 / 14 / 35` | `reports/legacy_resnet18_d4_metrics.json` |
 | **`CompactResNet + D4` (Balanced Split + Fixed Norm)** | **`1683 / 366 / 363` (`48.2%` pos test)** | **702,433** | **0.2236 (Ep 2)** | **0.9459** | **0.9315** | **0.8639** | **`146 / 17 / 29 / 171`** | `reports/legacy_compact_resnet_d4_metrics.json` |
 | **`D4EquivariantResNet` (Balanced Split, No Aug)** | `1683 / 366 / 363` (`48.2%` pos test) | 347,305 | 0.3085 (Ep 5) | 0.9008 | 0.9020 | 0.8164 | `149 / 41 / 26 / 147` | `reports/legacy_d4_equivariant_metrics.json` |
+| **`LensViT + D4` (Balanced Split + Fixed Norm)** | **`1683 / 366 / 363` (`48.2%` pos test)** | **642,114** | **0.2377 (Ep 10)** | **0.9703** | **0.9686** | **0.8982** | **`150 / 9 / 25 / 179`** | `reports/legacy_lens_vit_d4_metrics.json` |
 
 - **Bias Audit Findings (`reports/legacy_bias_audit.json`):** On magnitude-matched (`17.0 ≤ mag_i ≤ 21.5`) and co-located SXDS-only subsets, `CompactResNet + D4` maintained `0.9683` and `0.9824` ROC-AUC respectively (`0` FPs on co-located SXDS negatives), with low negative-only magnitude correlation (`-0.265` Compact, `-0.0887` ResNet-18).
 

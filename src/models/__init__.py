@@ -13,6 +13,10 @@ from src.models.equivariant_cnn import (
     D4EquivariantResNet,
     build_equivariant_cnn,
 )
+from src.models.lens_vit import (
+    LensViT,
+    build_lens_vit,
+)
 
 __all__ = [
     "CompactResNet",
@@ -22,5 +26,7 @@ __all__ = [
     "build_resnet18_baseline",
     "D4EquivariantResNet",
     "build_equivariant_cnn",
+    "LensViT",
+    "build_lens_vit",
 ]
 
