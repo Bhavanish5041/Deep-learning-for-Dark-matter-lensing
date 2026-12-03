@@ -1,0 +1,84 @@
+{
+  "ground_to_space_legacy_to_eclipse": {
+    "CompactResNet+D4": {
+      "tn": 3,
+      "fp": 373,
+      "fn": 29,
+      "tp": 2244,
+      "accuracy": 0.8482446206115515,
+      "precision": 0.8574703859380971,
+      "recall": 0.9872415310162781,
+      "f1": 0.9177914110429448,
+      "roc_auc": 0.5996088448109631,
+      "pr_auc": 0.8885141876375339,
+      "threshold": 0.5
+    },
+    "ResNet18+D4": {
+      "tn": 2,
+      "fp": 374,
+      "fn": 16,
+      "tp": 2257,
+      "accuracy": 0.8527746319365799,
+      "precision": 0.8578487267198783,
+      "recall": 0.9929608446986362,
+      "f1": 0.9204730831973899,
+      "roc_auc": 0.5767953590250021,
+      "pr_auc": 0.8808624987059135,
+      "threshold": 0.5
+    },
+    "D4EquivariantResNet": {
+      "tn": 0,
+      "fp": 376,
+      "fn": 0,
+      "tp": 2273,
+      "accuracy": 0.8580596451491129,
+      "precision": 0.8580596451491129,
+      "recall": 1.0,
+      "f1": 0.9236082893132873,
+      "roc_auc": 0.6085897351892241,
+      "pr_auc": 0.8983432315795605,
+      "threshold": 0.5
+    }
+  },
+  "space_to_ground_eclipse_to_legacy": {
+    "CompactResNet+D4": {
+      "tn": 188,
+      "fp": 0,
+      "fn": 175,
+      "tp": 0,
+      "accuracy": 0.5179063360881543,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.31601823708206683,
+      "pr_auc": 0.40733603687012687,
+      "threshold": 0.5
+    },
+    "ResNet18+D4": {
+      "tn": 188,
+      "fp": 0,
+      "fn": 175,
+      "tp": 0,
+      "accuracy": 0.5179063360881543,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.2545288753799392,
+      "pr_auc": 0.34825557834049736,
+      "threshold": 0.5
+    },
+    "D4EquivariantResNet": {
+      "tn": 188,
+      "fp": 0,
+      "fn": 175,
+      "tp": 0,
+      "accuracy": 0.5179063360881543,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.2880243161094225,
+      "pr_auc": 0.4272594644216803,
+      "threshold": 0.5
+    }
+  }
+}
