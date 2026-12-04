@@ -1,0 +1,96 @@
+{
+  "compact_d4": {
+    "full_test": {
+      "tn": 37,
+      "fp": 4,
+      "fn": 10,
+      "tp": 167,
+      "accuracy": 0.9357798165137615,
+      "precision": 0.9766081871345029,
+      "recall": 0.943502824858757,
+      "f1": 0.9597701149425287,
+      "roc_auc": 0.9760231500620091,
+      "pr_auc": 0.994614030316117,
+      "threshold": 0.5
+    },
+    "colocated_sxds_neg_count": 9,
+    "colocated_sxds_only": {
+      "tn": 9,
+      "fp": 0,
+      "fn": 10,
+      "tp": 167,
+      "accuracy": 0.946236559139785,
+      "precision": 1.0,
+      "recall": 0.943502824858757,
+      "f1": 0.9709302325581395,
+      "roc_auc": 0.9824231010671689,
+      "pr_auc": 0.9991208996696643,
+      "threshold": 0.5
+    },
+    "mag_matched_17_to_21_5_count": 141,
+    "mag_matched_metrics": {
+      "tn": 19,
+      "fp": 2,
+      "fn": 8,
+      "tp": 112,
+      "accuracy": 0.9290780141843972,
+      "precision": 0.9824561403508771,
+      "recall": 0.9333333333333333,
+      "f1": 0.9572649572649573,
+      "roc_auc": 0.9682539682539683,
+      "pr_auc": 0.994596573838842,
+      "threshold": 0.5
+    },
+    "corr_mag_i_vs_prob_all": -0.5132,
+    "corr_mag_i_vs_prob_negatives": -0.265,
+    "mean_mag_i_pos": 19.825,
+    "mean_mag_i_neg": 21.497
+  },
+  "resnet18_d4": {
+    "full_test": {
+      "tn": 35,
+      "fp": 6,
+      "fn": 14,
+      "tp": 163,
+      "accuracy": 0.908256880733945,
+      "precision": 0.9644970414201184,
+      "recall": 0.9209039548022598,
+      "f1": 0.9421965317919075,
+      "roc_auc": 0.9466721785861927,
+      "pr_auc": 0.9860387173651848,
+      "threshold": 0.5
+    },
+    "colocated_sxds_neg_count": 9,
+    "colocated_sxds_only": {
+      "tn": 9,
+      "fp": 0,
+      "fn": 14,
+      "tp": 163,
+      "accuracy": 0.9247311827956989,
+      "precision": 1.0,
+      "recall": 0.9209039548022598,
+      "f1": 0.9588235294117647,
+      "roc_auc": 0.9623352165725046,
+      "pr_auc": 0.9981155676816786,
+      "threshold": 0.5
+    },
+    "mag_matched_17_to_21_5_count": 141,
+    "mag_matched_metrics": {
+      "tn": 19,
+      "fp": 2,
+      "fn": 10,
+      "tp": 110,
+      "accuracy": 0.9148936170212766,
+      "precision": 0.9821428571428571,
+      "recall": 0.9166666666666666,
+      "f1": 0.9482758620689655,
+      "roc_auc": 0.9658730158730159,
+      "pr_auc": 0.9941261595031625,
+      "threshold": 0.5
+    },
+    "corr_mag_i_vs_prob_all": -0.5687,
+    "corr_mag_i_vs_prob_negatives": -0.0887,
+    "mean_mag_i_pos": 19.825,
+    "mean_mag_i_neg": 21.497
+  }
+}
