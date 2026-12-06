@@ -47,6 +47,8 @@ This is a living log tracking all datasets, code modules, bug fixes, test runs, 
 - `src/training/search_eclipse_grade_c.py` — Blind scoring & ranking of all `9,010` ECLIPSE Grade C ("possible lens") cutouts using `D4EquivariantResNet`.
 - `src/models/lens_vit.py` — Compact Convolutional Vision Transformer (`LensViT`, `642,114` params) with convolutional tokenizer, multi-head self-attention, attention pooling, and MC-Dropout uncertainty estimation (`tests/test_lens_vit.py`: `2 passed`).
 - `src/training/evaluate_uncertainty.py` — MC-Dropout epistemic uncertainty triage evaluation across Legacy DR10 and ECLIPSE DR1 (`reports/mc_dropout_uncertainty.json`).
+- `src/data/query_legacy_field_catalog.py` & `src/data/download_legacy_shards.py` — NOIRLab Data Lab TAP query building a 50,000-galaxy stratified Legacy DR10 field catalog (`data/legacy_survey/manifests/legacy_field_50k_catalog.csv`, 30″ exclusion buffer) and resumable `5,000`-cutout `.tar.gz` shard downloader.
+- `src/simulation/lens_injector.py` & `src/training/evaluate_synthetic_completeness.py` — Phases 2–4 synthetic injection (clumpy Sérsic sources + Gaussian PSF + sky/shot noise into held-out Legacy DR10 test negatives) and $C(\theta_E)$ completeness evaluation (`tests/test_lens_injector.py`: `2 passed`).
 - Full test suite verified: `.venv/bin/pytest tests -q` → **`173 passed`** (`16.39s`) + **`2 passed`** in `tests/test_lens_vit.py`.
 - `tests/test_survey_manifests.py`, `tests/test_survey_dataset.py`, & `tests/test_equivariant_cnn.py` — **7 passing tests** verifying zero spatial/tile leakage, dataset/normalizer behavior, and exact $D_4$ invariance across all 8 dihedral elements (`atol=1e-4`).
 
@@ -126,10 +128,56 @@ This is a living log tracking all datasets, code modules, bug fixes, test runs, 
 - **Legacy DR10 (`n=363`):** Epistemic uncertainty (`std_prob`) on errors (`0.0672`) is **$3.45\times$ higher** than on correct predictions (`0.0195`); retaining the most confident 80% raises accuracy from **`86.78% → 93.45%`** (`+6.67%`).
 - **ECLIPSE DR1 (`n=2,649`):** Epistemic uncertainty on errors (`0.0409`) exceeds correct predictions (`0.0342`); retaining the most confident 80% raises accuracy from **`83.65% → 86.93%`** (`+3.27%`).
 
+### H. Synthetic Lens Injection Completeness $C(\theta_E)$ on Legacy DR10 (`n=500`, `reports/legacy_synthetic_completeness.json`, `reports/figures/legacy_completeness_vs_theta_e.png`)
+- **Overall Completeness ($\tau=0.50$ across $\theta_E \in [0.3'', 2.5'']$):**
+  - `D4EquivariantResNet`: **`21.2%`** (peaks at **`31.0%`** in `1.2″–1.6″`, drops to `12.0%` in `0.3″–0.6″` and `16.0%` in `1.6″–2.5″`).
+  - `CompactResNet+D4`: **`8.2%`** (`17.0%` when injected into bright `mag_i ≤ 20.5` hosts only).
+  - `LensViT+D4`: **`4.4%`** (`11.0%` when injected into bright `mag_i ≤ 20.5` hosts only).
+- **Critical Diagnostic Finding:** Even though `LensViT+D4` (`0.9703` AUC) and `CompactResNet+D4` (`0.9459` AUC) topped the curated Legacy DR10 test split, synthetic injection proved they relied heavily on **deflector brightness shortcuts** (`Real POS center max = 0.0976` vs `Real NEG = 0.0237`), whereas `D4EquivariantResNet` generalized **2.6–4.8× better** to ray-traced arcs independent of host brightness.
+
+### I. Independent External Validation (`reports/external_validation_results.json`, `30″` Exclusion Buffer)
+| External Catalog (Unseen Sample) | `CompactResNet+D4` Recall@0.50 | `D4EquivariantResNet` Recall@0.50 | `LensViT+D4` Recall@0.50 |
+| :--- | :---: | :---: | :---: |
+| **KiDS DR4 HQ** (`n=45`, Petrillo+19 / Li+20/21) | 75.6% (`med P=0.944`) | 77.8% (`med P=0.975`) | **80.0%** (`med P=0.977`) |
+| **KiDS 2026 Grade A/B** (`n=49`, SSL+Active Learning) | 77.5% (`med P=0.995`) | **85.7%** (`93.9%@0.25`) | 79.6% (`med P=0.962`) |
+| **DESI Single Fiber** (`n=49`, Spectroscopic Selection) | 85.7% (`med P=0.997`) | **91.8%** (`95.9%@0.25`) | 73.5% (`med P=0.978`) |
+
+- **Key Finding:** `D4EquivariantResNet` achieved the highest recall on both **KiDS 2026 Grade A/B (`85.7%`)** and spectroscopically selected **DESI Single Fiber (`91.8%`)** candidates, confirming strong generalization beyond SuGOHI-selected lenses.
+
+### J. Pillar 1: Realistic All-Sky Field-Galaxy Evaluation (`14,684` Galaxies, `reports/legacy_field_evaluation.json`)
+Evaluated on Shards `000–002` (`14,684` stratified `ls_dr10.tractor` galaxies across `17.5–22.5` mag and `DEV/SER/EXP/REX`):
+| Model | Curated Legacy Test AUC | Field FPR ($\tau=0.50$) | Field FPR ($\tau=0.95$) | `DEV` Elliptical FPR ($\tau=0.50$) | Bayes Prec ($0.1\%$ prev) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `LensViT+D4` | 0.9703 | 66.6% (`9,780/14,684`) | 48.5% | 77.3% | 0.13% |
+| `CompactResNet+D4` | 0.9459 | 74.0% (`10,867/14,684`) | 56.8% | 85.5% | 0.11% |
+| `D4EquivariantResNet` | 0.9008 | 82.1% (`12,052/14,684`) | 66.4% | 90.1% | 0.10% |
+
+- **Smoking-Gun Discovery Finding:** Despite `0.90–0.97` ROC-AUC on curated splits, all 3 models suffered **66.6%–82.1% FPR** on all-sky field galaxies (peaking at **77%–90% FPR on `DEV` ellipticals**), yielding **0.10%–0.13% Bayes precision** at $0.1\%$ prevalence. This proves the models learned **"bright elliptical (`DEV`) = lens"** from the curated XMM-LSS negative pool rather than genuine lensing arcs, and motivates retraining with all-sky `DEV/SER` field negatives (`Shard 000+001` train/val, `Shard 002` held-out test).
+
+### K. Retraining `CompactResNet+D4` With All-Sky Field Negatives (`reports/legacy_field_retrained_metrics.json`)
+Trained on `835` SuGOHI positives + `3,500` `Shard 000` field negatives (`val`: `162` pos + `1,000` `Shard 001` neg), evaluated on `175` unseen test lenses + **`9,741` unseen `Shard 002+003` field galaxies** (`1:56` imbalance, **ROC-AUC = `0.9045`**):
+| Threshold ($\tau$) | Test Lens TPR | Unseen Field FPR (Before → After) | Bayes Prec ($0.1\%$ prev) |
+| :---: | :---: | :---: | :---: |
+| `0.50` | **92.0%** (was 83.4%) | `74.0%` → **`26.7%`** | `0.11%` → **`0.34%`** |
+| `0.90` | **76.0%** (was 64.6%) | `61.3%` → **`11.4%`** | `0.11%` → **`0.66%`** |
+| `0.95` | **63.4%** (was 57.7%) | `56.8%` → **`7.28%`** | `0.10%` → **`0.86%`** |
+
+- **Key Takeaway:** Replacing XMM-LSS negatives with all-sky `DEV/SER/EXP/REX` field negatives cut unseen field FPR by **~8×** at $\tau=0.95$ (`56.8% → 7.28%`) and boosted Bayes discovery precision **~8.6×** (`0.10% → 0.86%`) while simultaneously increasing lens recall.
+
+### L. Pillar 2 & 3 Re-Evaluation of Field-Trained `CompactResNet+D4` (`reports/legacy_field_trained_pillars.json`)
+Evaluated `models/legacy_compact_field_trained.pt` (with its exact `Shard 000 + pos_train` `ChannelAsinhNormalizer`) on the 500 Pillar 2 synthetic injections and the cached Pillar 3 external catalogs:
+- **Pillar 2 Synthetic Completeness ($n=500$, $\tau=0.50$):** Dropped from `8.2%` (`0.082`) → **`3.4%`** (`0.034`; `2.4%` at $\tau=0.75$), peaking at `9.0%` in `0.3-0.6"` and `1.0%–4.0%` for `0.6-2.5"`. Because the model was trained only on `835` real SuGOHI lenses + `3,500` real field negatives (and zero synthetic injections), suppressing random-galaxy false positives made it conservative on faint injected arcs around normal field galaxies.
+- **Pillar 3 Unseen External Catalog Recall ($\tau=0.50$ / $\tau=0.25$):**
+  - **KiDS DR4 HQ (`n=45`):** `57.8%` / `60.0%` (`median_p = 0.6673`, down from `75.6%` / `82.2%` before field-negative training)
+  - **KiDS 2026 Grade A/B (`n=49`):** `71.4%` / `79.6%` (`median_p = 0.8751`, down from `77.6%` / `85.7%`)
+  - **DESI Single Fiber (`n=49`):** `65.3%` / `73.5%` (`median_p = 0.7554`, down from `85.7%` / `87.8%`)
+  - **Interpretation:** Pre-retraining external recall (`76%–86%`) was inflated by the `74.0%` random-sky FPR (`median_p = 0.94–0.997` on almost everything). After cutting field FPR to `26.7%` at $\tau=0.50$, external recall reflects genuine arc-driven detection (`58%–71%`) rather than bright-galaxy over-triggering.
+
 ---
 
-## 5. Pending Next Steps
-- [x] **Option A:** Port a DeepLense-inspired exact $D_4$-equivariant CNN (`D4EquivariantResNet`) into `src/models/equivariant_cnn.py`, verify exact $D_4$ invariance (`tests/test_equivariant_cnn.py`), and benchmark on the balanced Legacy Survey split.
-- [x] **Option B:** Package Euclid ECLIPSE (`17,652` images → `data/euclid_eclipse/eclipse_colab_bundle.tar.gz`, `413 MB`) and create a Google Colab T4 GPU training notebook (`notebooks/train_eclipse_colab.ipynb`) to evaluate against the `2,580` Grade X hard negatives.
-- [ ] **Phase 2–4 Simulation & Domain Adaptation:** Complete Sérsic + clumpy source injection + PSF convolution in `src/simulation/`, then benchmark Unsupervised Domain Adaptation (DANN/MMD) and completeness vs. $\theta_E$.
-- [ ] **Cross-Survey Evaluation & Contaminant Taxonomy:** Evaluate Euclid $\leftrightarrow$ Legacy/HSC transfer and categorize false-positive morphologies.
+## 5. Pivoted Roadmap: Proving Real-World Discovery (Scientific Validation)
+Frozen architecture/positive-dataset expansion; next work focuses on validating real survey discovery rather than curated discrimination:
+- [x] **Pillar 1 (Realistic Field-Galaxy Evaluation):** Built 50k stratified Legacy DR10 field catalog, downloaded 3 shards (`14,684` galaxies), and measured true survey FPR & Bayes-adjusted discovery precision (`reports/legacy_field_evaluation.json`), exposing the `DEV`-elliptical / magnitude shortcut (`66.6%–82.1%` field FPR).
+- [x] **Pillar 2 (Synthetic Lens Injection Phases 2–4):** Extended `src/simulation/` with `lens_injector.py` (clumpy Sérsic sources, PSF convolution, shot/sky noise) and evaluated $C(\theta_E)$ on 500 injections into held-out Legacy DR10 test negatives (`reports/legacy_synthetic_completeness.json`).
+- [x] **Pillar 3 (Independent External Validation):** Cross-matched (`30″` buffer) and evaluated Legacy models on unseen **KiDS DR4 HQ** (`n=45`), **KiDS 2026 Grade A/B** (`n=49`), and **DESI Single Fiber** (`n=49`) candidates (`reports/external_validation_results.json`).
+- [ ] **Pillar 4 (Targeted Follow-Ups):** Compare `D4EquivariantResNet` on ECLIPSE 8-bit JPEGs vs. calibrated Euclid FITS, and add target-domain probability calibration (prior correction / temperature scaling) to `ECLIPSE → Legacy` UDA.

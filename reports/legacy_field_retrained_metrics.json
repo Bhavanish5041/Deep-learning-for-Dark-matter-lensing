@@ -1,0 +1,55 @@
+{
+  "train_pos": 835,
+  "train_field_neg": 3500,
+  "val_pos": 162,
+  "val_field_neg": 1000,
+  "test_pos": 175,
+  "test_unseen_field_neg": 9741,
+  "best_epoch": 9,
+  "best_val_roc_auc": 0.9238,
+  "overall_roc_auc": 0.9045,
+  "overall_pr_auc": 0.1544,
+  "threshold_sweep": [
+    {
+      "threshold": 0.5,
+      "tpr_test_pos": 0.92,
+      "fpr_unseen_field": 0.266605,
+      "fp_count": 2597,
+      "bayes_prec_0_1pct": 0.0034,
+      "bayes_prec_0_01pct": 0.0003
+    },
+    {
+      "threshold": 0.75,
+      "tpr_test_pos": 0.8457,
+      "fpr_unseen_field": 0.185915,
+      "fp_count": 1811,
+      "bayes_prec_0_1pct": 0.0045,
+      "bayes_prec_0_01pct": 0.0005
+    },
+    {
+      "threshold": 0.85,
+      "tpr_test_pos": 0.8114,
+      "fpr_unseen_field": 0.139205,
+      "fp_count": 1356,
+      "bayes_prec_0_1pct": 0.0058,
+      "bayes_prec_0_01pct": 0.0006
+    },
+    {
+      "threshold": 0.9,
+      "tpr_test_pos": 0.76,
+      "fpr_unseen_field": 0.114157,
+      "fp_count": 1112,
+      "bayes_prec_0_1pct": 0.0066,
+      "bayes_prec_0_01pct": 0.0007
+    },
+    {
+      "threshold": 0.95,
+      "tpr_test_pos": 0.6343,
+      "fpr_unseen_field": 0.072785,
+      "fp_count": 709,
+      "bayes_prec_0_1pct": 0.0086,
+      "bayes_prec_0_01pct": 0.0009
+    }
+  ],
+  "runtime_seconds": 670.73
+}

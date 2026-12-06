@@ -1,0 +1,285 @@
+{
+  "shards_evaluated": 3,
+  "total_field_galaxies": 14684,
+  "models": {
+    "CompactResNet+D4": {
+      "threshold_sweep": [
+        {
+          "threshold": 0.5,
+          "tpr_test_pos": 0.8343,
+          "fpr_field": 0.740057,
+          "fp_count": 10867,
+          "bayes_prec_0_1pct": 0.0011,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.75,
+          "tpr_test_pos": 0.72,
+          "fpr_field": 0.677336,
+          "fp_count": 9946,
+          "bayes_prec_0_1pct": 0.0011,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.85,
+          "tpr_test_pos": 0.6686,
+          "fpr_field": 0.640153,
+          "fp_count": 9400,
+          "bayes_prec_0_1pct": 0.001,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.9,
+          "tpr_test_pos": 0.6457,
+          "fpr_field": 0.612572,
+          "fp_count": 8995,
+          "bayes_prec_0_1pct": 0.0011,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.95,
+          "tpr_test_pos": 0.5771,
+          "fpr_field": 0.568238,
+          "fp_count": 8344,
+          "bayes_prec_0_1pct": 0.001,
+          "bayes_prec_0_01pct": 0.0001
+        }
+      ],
+      "fpr_by_morphology": {
+        "DEV": {
+          "count": 1938,
+          "fpr_at_0_50": 0.85501,
+          "fpr_at_0_90": 0.73529
+        },
+        "EXP": {
+          "count": 2441,
+          "fpr_at_0_50": 0.7456,
+          "fpr_at_0_90": 0.63621
+        },
+        "REX": {
+          "count": 3400,
+          "fpr_at_0_50": 0.73735,
+          "fpr_at_0_90": 0.61735
+        },
+        "SER": {
+          "count": 6905,
+          "fpr_at_0_50": 0.70717,
+          "fpr_at_0_90": 0.56741
+        }
+      },
+      "fpr_by_mag_bin": {
+        "17.5-18.5": {
+          "count": 2980,
+          "fpr_at_0_50": 0.68758,
+          "fpr_at_0_90": 0.55403
+        },
+        "18.5-19.5": {
+          "count": 2873,
+          "fpr_at_0_50": 0.75426,
+          "fpr_at_0_90": 0.62513
+        },
+        "19.5-20.5": {
+          "count": 2913,
+          "fpr_at_0_50": 0.78647,
+          "fpr_at_0_90": 0.65362
+        },
+        "20.5-21.5": {
+          "count": 2912,
+          "fpr_at_0_50": 0.75618,
+          "fpr_at_0_90": 0.62775
+        },
+        "21.5-22.5": {
+          "count": 3006,
+          "fpr_at_0_50": 0.7179,
+          "fpr_at_0_90": 0.60413
+        }
+      }
+    },
+    "D4EquivariantResNet": {
+      "threshold_sweep": [
+        {
+          "threshold": 0.5,
+          "tpr_test_pos": 0.8514,
+          "fpr_field": 0.820757,
+          "fp_count": 12052,
+          "bayes_prec_0_1pct": 0.001,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.75,
+          "tpr_test_pos": 0.7486,
+          "fpr_field": 0.771111,
+          "fp_count": 11323,
+          "bayes_prec_0_1pct": 0.001,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.85,
+          "tpr_test_pos": 0.6457,
+          "fpr_field": 0.737606,
+          "fp_count": 10831,
+          "bayes_prec_0_1pct": 0.0009,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.9,
+          "tpr_test_pos": 0.6057,
+          "fpr_field": 0.711863,
+          "fp_count": 10453,
+          "bayes_prec_0_1pct": 0.0009,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.95,
+          "tpr_test_pos": 0.5429,
+          "fpr_field": 0.664192,
+          "fp_count": 9753,
+          "bayes_prec_0_1pct": 0.0008,
+          "bayes_prec_0_01pct": 0.0001
+        }
+      ],
+      "fpr_by_morphology": {
+        "DEV": {
+          "count": 1938,
+          "fpr_at_0_50": 0.90144,
+          "fpr_at_0_90": 0.8194
+        },
+        "EXP": {
+          "count": 2441,
+          "fpr_at_0_50": 0.8603,
+          "fpr_at_0_90": 0.78165
+        },
+        "REX": {
+          "count": 3400,
+          "fpr_at_0_50": 0.83735,
+          "fpr_at_0_90": 0.73706
+        },
+        "SER": {
+          "count": 6905,
+          "fpr_at_0_50": 0.77596,
+          "fpr_at_0_90": 0.64461
+        }
+      },
+      "fpr_by_mag_bin": {
+        "17.5-18.5": {
+          "count": 2980,
+          "fpr_at_0_50": 0.77047,
+          "fpr_at_0_90": 0.65201
+        },
+        "18.5-19.5": {
+          "count": 2873,
+          "fpr_at_0_50": 0.81657,
+          "fpr_at_0_90": 0.70623
+        },
+        "19.5-20.5": {
+          "count": 2913,
+          "fpr_at_0_50": 0.8493,
+          "fpr_at_0_90": 0.73635
+        },
+        "20.5-21.5": {
+          "count": 2912,
+          "fpr_at_0_50": 0.84581,
+          "fpr_at_0_90": 0.7342
+        },
+        "21.5-22.5": {
+          "count": 3006,
+          "fpr_at_0_50": 0.82269,
+          "fpr_at_0_90": 0.7312
+        }
+      }
+    },
+    "LensViT+D4": {
+      "threshold_sweep": [
+        {
+          "threshold": 0.5,
+          "tpr_test_pos": 0.8571,
+          "fpr_field": 0.666031,
+          "fp_count": 9780,
+          "bayes_prec_0_1pct": 0.0013,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.75,
+          "tpr_test_pos": 0.7486,
+          "fpr_field": 0.602493,
+          "fp_count": 8847,
+          "bayes_prec_0_1pct": 0.0012,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.85,
+          "tpr_test_pos": 0.7029,
+          "fpr_field": 0.56565,
+          "fp_count": 8306,
+          "bayes_prec_0_1pct": 0.0012,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.9,
+          "tpr_test_pos": 0.6629,
+          "fpr_field": 0.537864,
+          "fp_count": 7898,
+          "bayes_prec_0_1pct": 0.0012,
+          "bayes_prec_0_01pct": 0.0001
+        },
+        {
+          "threshold": 0.95,
+          "tpr_test_pos": 0.56,
+          "fpr_field": 0.485426,
+          "fp_count": 7128,
+          "bayes_prec_0_1pct": 0.0012,
+          "bayes_prec_0_01pct": 0.0001
+        }
+      ],
+      "fpr_by_morphology": {
+        "DEV": {
+          "count": 1938,
+          "fpr_at_0_50": 0.77348,
+          "fpr_at_0_90": 0.65222
+        },
+        "EXP": {
+          "count": 2441,
+          "fpr_at_0_50": 0.60016,
+          "fpr_at_0_90": 0.47071
+        },
+        "REX": {
+          "count": 3400,
+          "fpr_at_0_50": 0.59706,
+          "fpr_at_0_90": 0.46147
+        },
+        "SER": {
+          "count": 6905,
+          "fpr_at_0_50": 0.69312,
+          "fpr_at_0_90": 0.56713
+        }
+      },
+      "fpr_by_mag_bin": {
+        "17.5-18.5": {
+          "count": 2980,
+          "fpr_at_0_50": 0.74933,
+          "fpr_at_0_90": 0.63456
+        },
+        "18.5-19.5": {
+          "count": 2873,
+          "fpr_at_0_50": 0.73999,
+          "fpr_at_0_90": 0.61956
+        },
+        "19.5-20.5": {
+          "count": 2913,
+          "fpr_at_0_50": 0.701,
+          "fpr_at_0_90": 0.57295
+        },
+        "20.5-21.5": {
+          "count": 2912,
+          "fpr_at_0_50": 0.63324,
+          "fpr_at_0_90": 0.49863
+        },
+        "21.5-22.5": {
+          "count": 3006,
+          "fpr_at_0_50": 0.51065,
+          "fpr_at_0_90": 0.36793
+        }
+      }
+    }
+  }
+}

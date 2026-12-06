@@ -1,0 +1,180 @@
+{
+  "n_per_bin": 100,
+  "total_injected": 500,
+  "models": {
+    "CompactResNet+D4": {
+      "overall_completeness_0_5": 0.082,
+      "overall_completeness_0_75": 0.03,
+      "by_theta_e": [
+        {
+          "bin": "0.3-0.6\"",
+          "count": 100,
+          "completeness_at_0_5": 0.06,
+          "completeness_at_0_75": 0.04,
+          "median_prob": 0.0329
+        },
+        {
+          "bin": "0.6-0.9\"",
+          "count": 100,
+          "completeness_at_0_5": 0.09,
+          "completeness_at_0_75": 0.03,
+          "median_prob": 0.0383
+        },
+        {
+          "bin": "0.9-1.2\"",
+          "count": 100,
+          "completeness_at_0_5": 0.09,
+          "completeness_at_0_75": 0.03,
+          "median_prob": 0.0415
+        },
+        {
+          "bin": "1.2-1.6\"",
+          "count": 100,
+          "completeness_at_0_5": 0.09,
+          "completeness_at_0_75": 0.03,
+          "median_prob": 0.0524
+        },
+        {
+          "bin": "1.6-2.5\"",
+          "count": 100,
+          "completeness_at_0_5": 0.08,
+          "completeness_at_0_75": 0.02,
+          "median_prob": 0.0306
+        }
+      ],
+      "by_flux_scale": [
+        {
+          "flux_scale": 0.6,
+          "completeness_at_0_5": 0.0938,
+          "completeness_at_0_75": 0.05
+        },
+        {
+          "flux_scale": 1.0,
+          "completeness_at_0_5": 0.0606,
+          "completeness_at_0_75": 0.0242
+        },
+        {
+          "flux_scale": 1.5,
+          "completeness_at_0_5": 0.0914,
+          "completeness_at_0_75": 0.0171
+        }
+      ]
+    },
+    "D4EquivariantResNet": {
+      "overall_completeness_0_5": 0.212,
+      "overall_completeness_0_75": 0.09,
+      "by_theta_e": [
+        {
+          "bin": "0.3-0.6\"",
+          "count": 100,
+          "completeness_at_0_5": 0.12,
+          "completeness_at_0_75": 0.06,
+          "median_prob": 0.1432
+        },
+        {
+          "bin": "0.6-0.9\"",
+          "count": 100,
+          "completeness_at_0_5": 0.23,
+          "completeness_at_0_75": 0.08,
+          "median_prob": 0.2132
+        },
+        {
+          "bin": "0.9-1.2\"",
+          "count": 100,
+          "completeness_at_0_5": 0.24,
+          "completeness_at_0_75": 0.11,
+          "median_prob": 0.1498
+        },
+        {
+          "bin": "1.2-1.6\"",
+          "count": 100,
+          "completeness_at_0_5": 0.31,
+          "completeness_at_0_75": 0.13,
+          "median_prob": 0.2816
+        },
+        {
+          "bin": "1.6-2.5\"",
+          "count": 100,
+          "completeness_at_0_5": 0.16,
+          "completeness_at_0_75": 0.07,
+          "median_prob": 0.1532
+        }
+      ],
+      "by_flux_scale": [
+        {
+          "flux_scale": 0.6,
+          "completeness_at_0_5": 0.25,
+          "completeness_at_0_75": 0.1062
+        },
+        {
+          "flux_scale": 1.0,
+          "completeness_at_0_5": 0.2,
+          "completeness_at_0_75": 0.097
+        },
+        {
+          "flux_scale": 1.5,
+          "completeness_at_0_5": 0.1886,
+          "completeness_at_0_75": 0.0686
+        }
+      ]
+    },
+    "LensViT+D4": {
+      "overall_completeness_0_5": 0.044,
+      "overall_completeness_0_75": 0.022,
+      "by_theta_e": [
+        {
+          "bin": "0.3-0.6\"",
+          "count": 100,
+          "completeness_at_0_5": 0.07,
+          "completeness_at_0_75": 0.04,
+          "median_prob": 0.0157
+        },
+        {
+          "bin": "0.6-0.9\"",
+          "count": 100,
+          "completeness_at_0_5": 0.06,
+          "completeness_at_0_75": 0.02,
+          "median_prob": 0.0166
+        },
+        {
+          "bin": "0.9-1.2\"",
+          "count": 100,
+          "completeness_at_0_5": 0.04,
+          "completeness_at_0_75": 0.01,
+          "median_prob": 0.0165
+        },
+        {
+          "bin": "1.2-1.6\"",
+          "count": 100,
+          "completeness_at_0_5": 0.02,
+          "completeness_at_0_75": 0.02,
+          "median_prob": 0.0171
+        },
+        {
+          "bin": "1.6-2.5\"",
+          "count": 100,
+          "completeness_at_0_5": 0.03,
+          "completeness_at_0_75": 0.02,
+          "median_prob": 0.0164
+        }
+      ],
+      "by_flux_scale": [
+        {
+          "flux_scale": 0.6,
+          "completeness_at_0_5": 0.0563,
+          "completeness_at_0_75": 0.0375
+        },
+        {
+          "flux_scale": 1.0,
+          "completeness_at_0_5": 0.0303,
+          "completeness_at_0_75": 0.0121
+        },
+        {
+          "flux_scale": 1.5,
+          "completeness_at_0_5": 0.0457,
+          "completeness_at_0_75": 0.0171
+        }
+      ]
+    }
+  }
+}

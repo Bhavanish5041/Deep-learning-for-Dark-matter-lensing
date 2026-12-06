@@ -83,4 +83,7 @@ external/
 data/euclid_eclipse/raw/
 data/euclid_eclipse/images/
 data/legacy_survey/images/
+data/legacy_survey/external_validation/
+data/legacy_survey/shards/
+data/legacy_survey/.tmp_shards/
 *.tar.gz
