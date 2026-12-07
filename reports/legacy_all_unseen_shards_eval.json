@@ -1,0 +1,115 @@
+{
+  "model": "CompactResNet+D4 (field-negative retrained on Shard 000)",
+  "checkpoint": "models/legacy_compact_field_trained.pt",
+  "unseen_shards": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "test_pos": 175,
+  "total_unseen_field_galaxies": 39167,
+  "overall_roc_auc": 0.9051,
+  "overall_pr_auc": 0.0459,
+  "elapsed_sec": 312.5,
+  "threshold_sweep": [
+    {
+      "tau": 0.5,
+      "tpr_test_pos": 0.92,
+      "fpr_unseen_field": 0.267291,
+      "fp_count": 10469,
+      "bayes_prec_0_1pct": 0.0034
+    },
+    {
+      "tau": 0.75,
+      "tpr_test_pos": 0.8457,
+      "fpr_unseen_field": 0.185156,
+      "fp_count": 7252,
+      "bayes_prec_0_1pct": 0.0046
+    },
+    {
+      "tau": 0.85,
+      "tpr_test_pos": 0.8114,
+      "fpr_unseen_field": 0.139863,
+      "fp_count": 5478,
+      "bayes_prec_0_1pct": 0.0058
+    },
+    {
+      "tau": 0.9,
+      "tpr_test_pos": 0.76,
+      "fpr_unseen_field": 0.11211,
+      "fp_count": 4391,
+      "bayes_prec_0_1pct": 0.0067
+    },
+    {
+      "tau": 0.95,
+      "tpr_test_pos": 0.6343,
+      "fpr_unseen_field": 0.07011,
+      "fp_count": 2746,
+      "bayes_prec_0_1pct": 0.009
+    }
+  ],
+  "per_shard": [
+    {
+      "shard": 2,
+      "count": 4852,
+      "fpr_0_50": 0.2576,
+      "fpr_0_90": 0.1088,
+      "fpr_0_95": 0.069
+    },
+    {
+      "shard": 3,
+      "count": 4889,
+      "fpr_0_50": 0.2755,
+      "fpr_0_90": 0.1195,
+      "fpr_0_95": 0.0765
+    },
+    {
+      "shard": 4,
+      "count": 4982,
+      "fpr_0_50": 0.273,
+      "fpr_0_90": 0.11,
+      "fpr_0_95": 0.0676
+    },
+    {
+      "shard": 5,
+      "count": 4964,
+      "fpr_0_50": 0.2695,
+      "fpr_0_90": 0.1078,
+      "fpr_0_95": 0.0685
+    },
+    {
+      "shard": 6,
+      "count": 4946,
+      "fpr_0_50": 0.2643,
+      "fpr_0_90": 0.1088,
+      "fpr_0_95": 0.0651
+    },
+    {
+      "shard": 7,
+      "count": 4885,
+      "fpr_0_50": 0.2606,
+      "fpr_0_90": 0.1097,
+      "fpr_0_95": 0.0673
+    },
+    {
+      "shard": 8,
+      "count": 4710,
+      "fpr_0_50": 0.2635,
+      "fpr_0_90": 0.1132,
+      "fpr_0_95": 0.069
+    },
+    {
+      "shard": 9,
+      "count": 4939,
+      "fpr_0_50": 0.2739,
+      "fpr_0_90": 0.1193,
+      "fpr_0_95": 0.0777
+    }
+  ],
+  "top50_csv": "reports/legacy_all_unseen_top50_candidates.csv"
+}

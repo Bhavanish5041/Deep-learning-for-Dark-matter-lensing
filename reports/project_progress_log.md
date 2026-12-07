@@ -173,6 +173,13 @@ Evaluated `models/legacy_compact_field_trained.pt` (with its exact `Shard 000 + 
   - **DESI Single Fiber (`n=49`):** `65.3%` / `73.5%` (`median_p = 0.7554`, down from `85.7%` / `87.8%`)
   - **Interpretation:** Pre-retraining external recall (`76%–86%`) was inflated by the `74.0%` random-sky FPR (`median_p = 0.94–0.997` on almost everything). After cutting field FPR to `26.7%` at $\tau=0.50$, external recall reflects genuine arc-driven detection (`58%–71%`) rather than bright-galaxy over-triggering.
 
+### M. Full 8-Shard Unseen Evaluation (`39,167` Galaxies, `reports/legacy_all_unseen_shards_eval.json`)
+Evaluated `models/legacy_compact_field_trained.pt` across all 8 unseen shards (`002..009`, `39,167` field galaxies + `175` unseen SuGOHI test lenses, **ROC-AUC = `0.9051`**):
+- **`tau = 0.50`:** `TPR = 92.0%` | `FPR = 26.73%` (`10,469` FPs) | `Bayes Prec (0.1%) = 0.34%`
+- **`tau = 0.90`:** `TPR = 76.0%` | `FPR = 11.21%` (`4,391` FPs) | `Bayes Prec (0.1%) = 0.67%`
+- **`tau = 0.95`:** `TPR = 63.4%` | `FPR = 7.01%` (`2,746` FPs) | `Bayes Prec (0.1%) = 0.90%`
+- Per-shard FPR remained consistent across all 8 shards (`6.51%–7.77%` at $\tau=0.95$), and the top-50 field candidates were saved to `reports/legacy_all_unseen_top50_candidates.csv`. Prepared `src/training/train_legacy_10shard_gpu.py` and `notebooks/train_legacy_10shard_colab.ipynb` for full 10-shard Colab T4 GPU retraining (`Shards 000–006` + synthetic positives).
+
 ---
 
 ## 5. Pivoted Roadmap: Proving Real-World Discovery (Scientific Validation)
