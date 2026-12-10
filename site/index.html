@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Matter Lensing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, monochrome studio poster — precise, airy, scientific.
+   IDEA: an observatory monitor; the page itself bends light around a dark mass.
+   PICTURE: live WebGL planet + starfield lensed by a draggable black deflector; a ray-tracing playground below.
+   COLOUR and TYPE: near-black, bone white, three greys; only the real survey cutouts carry colour. Inter Tight, huge wordmark.
+   LAYOUT: framed hero like the reference, then full-width bands on a strict left edge, max 1240px. */
+:root{color-scheme:dark;--bg:#060606;--panel:#0d0d0d;--ink:#efefec;--mute:#8d8d8a;--dim:#4a4a48;--line:#222220;--hi:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-weight:500;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.lede{color:var(--mute);max-width:62ch;font-size:17px;margin:0 0 40px}
+.btn{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid #333;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover,.btn[aria-pressed=true]{background:var(--ink);color:#000}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000;touch-action:pan-y}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(120% 90% at 10% 50%,#bdbdbb 0 38%,#111 39%,#000 70%)}
+.frame{position:absolute;inset:clamp(14px,4.2vw,64px);border-radius:22px;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 200vmax rgba(4,4,4,.62),inset 0 0 0 1px rgba(0,0,0,.6),0 30px 80px rgba(0,0,0,.6);pointer-events:none}
+.frame>*{pointer-events:auto}
+.spark{position:absolute;width:18px;height:18px;color:#fff}
+.top{position:absolute;top:18px;right:18px;display:flex;align-items:center;gap:14px}
+.pill{display:flex;align-items:center;gap:10px;background:rgba(10,10,10,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 6px 5px 6px;text-decoration:none;font-size:13px}
+.pill i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#777 40%,#111 75%);display:block}
+.pill b{font-weight:500;padding-right:6px}.pill em{font-style:normal;background:#fff;color:#000;border-radius:999px;padding:4px 10px;font-size:12px}
+.dots{display:flex;gap:4px}.dots span{width:5px;height:5px;border-radius:50%;background:#fff}
+.reach{position:absolute;top:66px;right:28px;font-size:12px;color:#9a9a98;line-height:1.35;text-align:left;width:150px}
+.word{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);margin:0;font-weight:500;letter-spacing:-.06em;font-size:clamp(58px,10.6vw,176px);line-height:.84;color:#fff;mix-blend-mode:difference;white-space:nowrap;pointer-events:none;user-select:none;text-align:left}
+.word span{display:block}.word span+span{padding-left:.9em}
+.word sup{display:inline-block;width:.11em;height:.11em;border:.022em solid #fff;border-radius:50%;vertical-align:top;margin:.06em 0 0 .06em;position:relative}
+.word sup::after{content:"";position:absolute;inset:28%;background:#fff;border-radius:50%}
+.svc{position:absolute;left:28px;bottom:26%;list-style:none;margin:0;padding:0;font-size:12.5px;color:#1a1a1a;width:min(260px,40%)}
+.svc a{display:flex;justify-content:space-between;gap:16px;padding:3px 0;text-decoration:none}
+.svc a::after{content:"";flex:0 0 26px;border-top:1px solid #444;margin-top:.7em}.svc a:hover{color:#000;font-weight:600}
+.tag{position:absolute;right:6%;top:26%;color:#fff}
+.tag p{margin:0;font-size:clamp(15px,1.5vw,19px);line-height:1.2;max-width:12ch}
+.tag small{display:block;margin-top:10px;color:#9a9a98;font-size:12px;line-height:1.35}
+.sub{position:absolute;left:50%;bottom:20%;font-size:12px;color:#bdbdbb;line-height:1.35;transform:translateX(30%)}
+.team{position:absolute;right:28px;bottom:22px;font-size:12px;color:#8a8a88;text-align:right}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;color:#8a8a88;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.hint::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(max-width:1000px){.hint{display:none}}
+@media(max-width:760px){.team{left:20px;right:20px;text-align:left;bottom:16px;line-height:1.5}.svc{bottom:auto;top:auto;bottom:24%;color:#d6d6d4;left:20px;width:46%}.svc a::after{border-color:#777}.tag{right:20px;top:auto;bottom:16%;text-align:right}.tag p{margin-left:auto}.sub,.reach{display:none}.word{top:44%}}
+</style>
+<header class="hero" id="top">
+  <canvas id="sky" aria-label="Animated planet and starfield, bent by a gravitational lens that follows your pointer"></canvas>
+  <div class="frame">
+    <svg class="spark" style="left:22px;top:22px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.6 7 13 9.4 20 10 13 10.6 10.6 13 10 20 9.4 13 7 10.6 0 10 7 9.4 9.4 7 10 0Z" fill="currentColor"/></svg>
+    <div class="top">
+      <a class="pill" href="#evaluate"><i></i><b>Run the models</b><em>Upload</em></a>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <div class="reach">Drop your own cutouts and get a full evaluation from nine trained networks.</div>
+    <ul class="svc">
+      <li><a href="#evaluate">Evaluate your data</a></li>
+      <li><a href="#pipeline">Data pipeline</a></li>
+      <li><a href="#results">Model benchmarks</a></li>
+      <li><a href="#reality">Field reality check</a></li>
+      <li><a href="#found">Grade C discoveries</a></li>
+    </ul>
+    <div class="tag"><p>Search for invisible mass</p><small>Deep learning for strong<br>gravitational lens discovery</small></div>
+    <div class="sub">HSC · DESI Legacy · Euclid</div>
+    <div class="team">Jai Vishal Jaddu · KV Bhavanish Reddy · J Jerome Antony</div>
+    <div class="hint">Move your pointer — the dark mass bends the starlight</div>
+  </div>
+  <h1 class="word"><span>Dark Matter</span><span>Lensing<sup aria-hidden="true"></sup></span></h1>
+</header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #fff}
+.stats div{padding:22px 20px 0 0}
+.stats b{display:block;font-weight:400;font-size:clamp(40px,6vw,84px);letter-spacing:-.05em;line-height:1}
+.stats span{color:var(--mute);font-size:14px;display:block;margin-top:10px;max-width:22ch}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:56px}
+.intro p{color:var(--mute);margin:0;font-size:17px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.intro{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap">
+  <div class="intro">
+    <h2>Gravity bends light. We train machines to notice where.</h2>
+    <p>A massive galaxy sitting in front of a distant one warps its light into arcs and rings. Fewer than one galaxy in a thousand does this. This project builds the full chain: catalogue cross-matching, FITS validation, symmetry-aware networks, and a hard look at whether they still work on the open sky.</p>
+  </div>
+  <div class="stats">
+    <div><b>3</b><span>surveys: Subaru HSC, DESI Legacy DR10, Euclid DR1</span></div>
+    <div><b>12</b><span>trained checkpoints across four architectures</span></div>
+    <div><b>39,167</b><span>unseen field galaxies used as a real-sky test</span></div>
+    <div><b>9,010</b><span>unconfirmed Euclid Grade C systems ranked</span></div>
+  </div>
+</div></section>
+
+<style>
+.ev-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:36px}
+.ev-head p{color:var(--mute);margin:0;font-size:17px}
+.rail{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.rail::before{content:"";position:absolute;left:6px;right:6px;top:6px;border-top:1px solid #2a2a28}
+.rail li{position:relative;padding-top:24px;font-size:14px;color:var(--dim)}
+.rail li::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid #3a3a38}
+.rail li b{display:block;font-weight:500;color:var(--mute);font-size:15px}
+.rail li.on::before{background:#fff;border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 0 18px rgba(255,255,255,.5);animation:pulse 1.6s infinite}
+.rail li.on b,.rail li.ok b{color:var(--ink)}
+.rail li.ok::before{background:#fff;border-color:#fff}
+.ev{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.drop{position:relative;border-radius:22px;border:1px solid #2a2a28;background:radial-gradient(120% 90% at 0% 100%,#151514,#0a0a0a 60%);min-height:420px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:22px;overflow:hidden;transition:border-color .2s,background .2s}
+.drop.over{border-color:#fff;background:radial-gradient(120% 90% at 0% 100%,#222220,#0d0d0d 60%)}
+.drop .ring{position:absolute;right:-60px;top:-60px;width:300px;height:300px;opacity:.55;pointer-events:none}
+.drop .ring circle{fill:none;stroke:#fff}
+.drop .ring g{transform-origin:150px 150px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop h3{font-weight:500;font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;line-height:1.05;margin:0;max-width:14ch}
+.drop .fmt{color:var(--mute);font-size:14px;max-width:46ch;margin:10px 0 0}
+.drop .row{display:flex;flex-wrap:wrap;gap:8px}
+.btn.solid{background:#fff;color:#000;border-color:#fff}.btn.solid:hover{background:#d8d8d5}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.samples button{font:inherit;text-align:left;color:var(--ink);background:#111110;border:1px solid #262624;border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px}
+.samples button:hover{border-color:#fff}
+.samples b{display:block;font-weight:500;font-size:15px}.samples span{color:var(--mute);font-size:13px}
+.staged{border-top:1px solid #262624;padding-top:16px;font-size:14px;color:var(--mute);display:none}
+.staged.on{display:block}
+.staged .nums{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:8px}
+.staged .nums b{color:var(--ink);font-weight:500;font-size:22px;letter-spacing:-.02em;margin-right:6px}
+.staged details{margin-top:6px}.staged summary{cursor:pointer;color:var(--ink)}
+.staged ul{margin:8px 0 0;padding-left:18px;max-height:160px;overflow:auto;font-size:13px}
+.panel{border:1px solid #2a2a28;border-radius:22px;padding:clamp(18px,2.4vw,26px);display:grid;gap:20px;background:#0b0b0b}
+.panel h4{margin:0 0 10px;font-weight:500;font-size:15px}
+.panel .hint2{color:var(--dim);font-size:13px;margin:8px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.mlist{display:grid;gap:2px}
+.mlist label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #1c1c1b;font-size:14px;cursor:pointer;min-height:44px}
+.mlist input{width:18px;height:18px;accent-color:#fff}
+.mlist small{color:var(--dim);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.sel{font:inherit;font-size:16px;color:var(--ink);background:#111110;border:1px solid #2a2a28;border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);cursor:pointer;min-height:44px}
+.chk input{width:18px;height:18px;accent-color:#fff}
+textarea.sel{font:13px/1.4 "JetBrains Mono",monospace;min-height:84px;resize:vertical}
+.go{display:grid;gap:12px}
+.prog{height:6px;background:#1a1a19;border-radius:4px;overflow:hidden;display:none}
+.prog.on{display:block}.prog i{display:block;height:100%;width:0;background:#fff;transition:width .25s}
+.status{font-size:14px;color:var(--mute);min-height:1.5em;font-variant-numeric:tabular-nums}
+.status.err{color:#ff9c8a}
+@media(max-width:900px){.ev,.ev-head{grid-template-columns:1fr}}
+@media(max-width:600px){.rail{grid-template-columns:repeat(5,minmax(76px,1fr));overflow-x:auto;padding-bottom:6px}.rail li{padding-right:8px}.rail li b{font-size:13px}.rail li span{display:none}.samples{grid-template-columns:1fr}.drop .ring{display:none}}
+</style>
+<section class="band" id="evaluate"><div class="wrap">
+  <div class="ev-head">
+    <h2>Run the trained models on your own cutouts</h2>
+    <p>Drop an archive or a folder of cutouts. All nine networks from <code>models/</code> run right here in your browser. Nothing is uploaded anywhere. Add labels and you get the full evaluation: ROC and PR curves, confusion matrices, calibration and a ranked list of candidates.</p>
+  </div>
+  <ol class="rail" id="rail">
+    <li data-k="upload"><b>Upload</b><span>archive, folder or files</span></li>
+    <li data-k="unpack"><b>Unpack</b><span>zip · tar · gz · FITS</span></li>
+    <li data-k="prep"><b>Preprocess</b><span>pad 128², asinh stretch</span></li>
+    <li data-k="infer"><b>Infer</b><span>9 checkpoints</span></li>
+    <li data-k="eval"><b>Evaluate</b><span>metrics &amp; candidates</span></li>
+  </ol>
+  <div class="ev">
+    <div class="drop" id="drop" tabindex="0" aria-label="Drop files here">
+      <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><g><circle cx="150" cy="150" r="96" stroke-width="1" stroke-dasharray="2 7"/><circle cx="150" cy="150" r="132" stroke-width=".6" opacity=".5"/><path d="M150 18a132 132 0 0 1 128 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><circle cx="150" cy="150" r="16" fill="#fff" stroke="none"/></svg>
+      <div>
+        <h3>Drop cutouts, archives or a whole folder</h3>
+        <p class="fmt">.zip · .tar.gz / .tgz · .tar · .gz · FITS (.fits, .fit, .fts, .fits.gz) · PNG · JPG · WebP · GIF · BMP · NumPy .npy. Single-band FITS files with g, r, z in their names are joined into colour cubes automatically.</p>
+      </div>
+      <div class="row">
+        <button class="btn solid" id="pick">Choose files</button>
+        <button class="btn" id="pickdir">Choose a folder</button>
+        <input type="file" id="fin" multiple hidden accept=".zip,.tar,.gz,.tgz,.fits,.fit,.fts,.npy,.png,.jpg,.jpeg,.webp,.gif,.bmp,.avif,.csv,.tsv,.txt,image/*">
+        <input type="file" id="din" webkitdirectory multiple hidden>
+      </div>
+      <div>
+        <p class="hint2" style="margin:0 0 10px">Or try one of the repository’s own sample sets:</p>
+        <div class="samples">
+          <button data-sample="samples/hsc_pilot.tar.gz"><b>HSC pilot · .tar.gz</b><span>10 SuGOHI lenses + 40 non-lenses, labelled, g r z FITS · 8 MB</span></button>
+          <button data-sample="samples/euclid_grade_c.zip"><b>Euclid Grade C · .zip</b><span>8 unconfirmed candidates, PNG · 0.15 MB</span></button>
+        </div>
+      </div>
+      <div class="staged" id="staged" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <div>
+        <h4>Survey family</h4>
+        <div class="seg" role="group" aria-label="Survey family">
+          <button class="btn" data-fam="eclipse" aria-pressed="true">Euclid ECLIPSE · RGB</button>
+          <button class="btn" data-fam="legacy" aria-pressed="false">DESI Legacy · FITS</button>
+        </div>
+        <p class="hint2" id="famhint">Chosen automatically from your files: colour images go to the Euclid models, flux FITS to the Legacy models. You can override it.</p>
+      </div>
+      <div>
+        <h4>Models</h4>
+        <div class="mlist" id="mlist"></div>
+        <p class="hint2">Size is the one-off download. Test AUC is from the project reports on that survey’s own held-out split.</p>
+      </div>
+      <div>
+        <h4>Cutouts larger than 128 px</h4>
+        <select class="sel" id="resize" aria-label="Cutouts larger than 128 px">
+          <option value="auto">Automatic — resize colour images to 100 px, crop FITS centre</option>
+          <option value="crop">Always crop the central 128 × 128</option>
+          <option value="r100">Always resize to 100 px (Euclid cutout scale)</option>
+          <option value="r128">Always resize to 128 px</option>
+        </select>
+      </div>
+      <label class="chk"><input type="checkbox" id="rot"> Rotation check — rerun every cutout rotated 90° (doubles run time)</label>
+      <details>
+        <summary style="cursor:pointer;font-size:14px">Flux normalisation (Legacy models)</summary>
+        <p class="hint2">Training normalisation statistics were not saved with the checkpoints, so by default the same <code>ChannelAsinhNormalizer</code> is fitted on your upload. If you have the training statistics, paste them as JSON:</p>
+        <textarea class="sel" id="normjson" placeholder='{"medians":[..3..],"mad_sigmas":[..],"y_mins":[..],"y_maxs":[..]}' aria-label="Normaliser statistics JSON"></textarea>
+      </details>
+      <details>
+        <summary style="cursor:pointer;font-size:14px">How labels are read</summary>
+        <p class="hint2">Put cutouts in folders named <code>lens</code> / <code>nonlens</code> (also positive / negative, pos / neg, 1 / 0, grade_a / grade_x), or include a <code>labels.csv</code> with a filename column and a label column. Unlabelled cutouts are still scored and ranked.</p>
+      </details>
+      <div class="go">
+        <button class="btn solid" id="run" disabled>Run evaluation</button>
+        <div class="prog" id="prog"><i></i></div>
+        <div class="status" id="status" role="status">Waiting for files.</div>
+        <button class="btn" id="cancel" hidden>Cancel</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.res{display:none}.res.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #fff;margin:0 0 40px}
+.kpis div{padding:18px 16px 0 0}
+.kpis b{display:block;font-weight:400;font-size:clamp(34px,4.6vw,64px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.kpis span{color:var(--mute);font-size:14px;display:block;margin-top:8px}
+.tau{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin:0 0 18px;font-size:14px;color:var(--mute)}
+.tau input{width:100%;accent-color:#fff;height:28px}
+.tau output{color:var(--ink);font-size:22px;font-variant-numeric:tabular-nums;min-width:3.5ch;text-align:right}
+.lbtab{width:100%}
+.tbl tr.ens td:first-child{font-style:italic}
+.tbl tr.hl td{background:#121211}
+.tbl td button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:#333;text-underline-offset:3px}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:36px 0}
+.card{border:1px solid #222220;border-radius:16px;padding:16px;background:#0a0a0a}
+.card h4{margin:0 0 4px;font-weight:500;font-size:15px}.card p{margin:0;color:var(--dim);font-size:13px}
+.card .fig{position:relative;height:280px;margin-top:14px}.card .fig svg{position:absolute;inset:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:13px}
+.legend button{font:inherit;color:var(--mute);background:none;border:0;padding:4px 0;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:32px}
+.legend button[aria-pressed=true]{color:#fff}
+.legend i{width:22px;border-top:2px solid currentColor;display:block}
+.cands-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin:48px 0 16px}
+.cands-head h3{margin:0;font-weight:500;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.cand{border:1px solid #1f1f1e;border-radius:12px;overflow:hidden;background:#0a0a0a;font-size:12px}
+.cand.fp{border-color:#6a6a66}.cand.fn{border-color:#6a6a66;border-style:dashed}
+.cand img{display:block;width:100%;aspect-ratio:1;background:#000}
+.cand .meta{padding:9px 10px 10px;display:grid;gap:6px}
+.cand .nm{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cand .pp{display:flex;justify-content:space-between;color:var(--mute);font-variant-numeric:tabular-nums}
+.cand .pp b{color:#fff;font-weight:600;font-size:15px}
+.cand .bars{display:grid;gap:3px}
+.cand .bars span{display:block;height:3px;background:#1c1c1b;border-radius:2px}.cand .bars i{display:block;height:100%;background:#cfcfcc;border-radius:2px}
+.tagl{display:inline-block;padding:1px 7px;border-radius:999px;border:1px solid #444;color:#ccc;font-size:11px}
+.tagl.l1{background:#fff;color:#000;border-color:#fff}
+.notes{color:var(--mute);font-size:14px;margin:28px 0 0;padding-left:18px}
+.exp{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+@media(max-width:980px){.charts{grid-template-columns:1fr}}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.tau{grid-template-columns:1fr auto}.tau label{grid-column:1/-1}}
+</style>
+<section class="band res" id="results-live" aria-live="polite"><div class="wrap">
+  <h2 id="r-title">Evaluation results</h2>
+  <p class="lede" id="r-sub"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="tau"><label for="tauR">Decision threshold τ — cutouts scoring at or above it count as lenses</label><input type="range" id="tauR" min="0.05" max="0.99" step="0.01" value="0.5"><output id="tauO">0.50</output></div>
+  <div style="overflow-x:auto"><table class="tbl stack lbtab" id="lbt"></table></div>
+  <p class="cap" id="lbcap"></p>
+  <div class="legend" id="leg" style="margin-top:36px"></div>
+  <div class="charts" id="charts" style="margin-top:12px">
+    <div class="card"><h4>ROC curve</h4><p>True-positive rate against false-positive rate</p><div class="fig" id="fROC"></div></div>
+    <div class="card"><h4>Precision–recall</h4><p>What fraction of flagged cutouts are real lenses</p><div class="fig" id="fPR"></div></div>
+    <div class="card"><h4>Score distribution</h4><p id="histsub">Probabilities from the highlighted model</p><div class="fig" id="fH"></div></div>
+  </div>
+  <div class="cands-head">
+    <h3>Ranked cutouts</h3>
+    <div class="seg" role="group" aria-label="Filter cutouts" id="cfil">
+      <button class="btn" data-f="all" aria-pressed="true">All</button><button class="btn" data-f="flag" aria-pressed="false">Flagged as lens</button><button class="btn" data-f="fn" aria-pressed="false">Missed lenses</button><button class="btn" data-f="fp" aria-pressed="false">False alarms</button>
+    </div>
+  </div>
+  <div class="cands" id="cands"></div>
+  <div style="text-align:center;margin-top:18px"><button class="btn" id="more" hidden>Show more</button></div>
+  <div class="exp"><button class="btn" id="cpcsv">Copy per-cutout CSV</button><button class="btn" id="cpjson">Copy metrics JSON</button></div>
+  <ul class="notes" id="notes"></ul>
+</div></section>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.lab{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;cursor:crosshair;touch-action:none}
+.lab canvas{position:absolute;inset:0;width:100%;height:100%}
+.lab .scale{position:absolute;left:16px;bottom:14px;font-size:12px;color:#aaa;display:flex;align-items:center;gap:8px}
+.lab .scale::before{content:"";width:12.5%;min-width:40px;border-top:1px solid #aaa}
+.lab .note{position:absolute;right:16px;top:14px;font-size:12px;color:#888}
+.ctl{display:grid;gap:18px}
+.ctl label{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px;color:var(--mute)}
+.ctl output{color:var(--ink);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:#fff;height:28px}
+.presets,.tog{display:flex;flex-wrap:wrap;gap:8px}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:var(--mute)}
+.box b{color:var(--ink);font-weight:500}
+@media(max-width:860px){.play{grid-template-columns:1fr}}
+</style>
+<section class="band" id="play"><div class="wrap">
+  <h2>A lens you can steer</h2>
+  <p class="lede">The same model the project uses to inject synthetic lenses: a singular isothermal ellipsoid with external shear, ray-traced onto a clumpy Sérsic source. Drag inside the frame to move the background galaxy. Line it up behind the centre and you get an Einstein ring.</p>
+  <div class="play">
+    <div class="lab" id="lab"><canvas id="lens"></canvas><span class="note">Image plane · 8″ field</span><span class="scale">1″</span></div>
+    <div class="ctl">
+      <div class="presets" role="group" aria-label="Presets">
+        <button class="btn" data-p="ring">Einstein ring</button><button class="btn" data-p="quad">Quad</button><button class="btn" data-p="arc">Giant arc</button><button class="btn" data-p="double">Double</button>
+      </div>
+      <label><span>Einstein radius θ<sub>E</sub></span><output id="o-te"></output><input id="te" type="range" min="0.3" max="2.5" step="0.01" value="1.2"></label>
+      <label>Axis ratio q<output id="o-q"></output><input id="q" type="range" min="0.4" max="1" step="0.01" value="0.75"></label>
+      <label>Position angle φ<output id="o-phi"></output><input id="phi" type="range" min="0" max="180" step="1" value="30"></label>
+      <label>External shear γ<output id="o-g"></output><input id="g" type="range" min="0" max="0.15" step="0.005" value="0.03"></label>
+      <label><span>Source size R<sub>e</sub></span><output id="o-re"></output><input id="re" type="range" min="0.08" max="0.6" step="0.01" value="0.22"></label>
+      <div class="tog" role="group" aria-label="Layers">
+        <button class="btn" id="t-light" aria-pressed="true">Deflector light</button><button class="btn" id="t-crit" aria-pressed="false">Critical curve</button><button class="btn" id="t-noise" aria-pressed="false">Survey noise</button>
+      </div>
+      <div class="box" id="readout"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid #fff}
+.steps details{border-bottom:1px solid var(--line)}
+.steps summary{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:22px 0;cursor:pointer;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary small{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}
+.steps summary::after{content:"+";color:var(--mute);font-weight:300}
+.steps details[open] summary::after{content:"−"}
+.steps .body{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:0 0 26px;color:var(--mute)}
+.steps .body p{margin:0}.steps .body ul{margin:0;padding-left:18px}
+@media(max-width:700px){.steps summary{grid-template-columns:36px 1fr auto}.steps .body{grid-template-columns:1fr;padding-left:52px}}
+</style>
+<section class="band" id="pipeline"><div class="wrap">
+  <h2>From raw survey to ranked candidates</h2>
+  <p class="lede">Seven stages, each with its own tests in <code>tests/</code>. Open a stage to see what it guards against.</p>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<style>
+.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:64px}
+.models article{background:var(--bg);padding:22px;display:flex;flex-direction:column;gap:10px;min-height:230px}
+.models h3{margin:0;font-weight:500;font-size:20px;letter-spacing:-.01em}
+.models p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.models b{font-weight:400;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.models span{font-size:12px;color:var(--dim)}
+.glyph{height:54px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{font-weight:400;color:var(--mute);font-size:13px;text-align:right;padding:10px 12px;border-bottom:1px solid #fff}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0}
+.tbl td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:right;color:var(--mute);white-space:nowrap}
+.tbl td:first-child{color:var(--ink);white-space:normal}
+.tbl td.best{color:#fff;font-weight:600}
+.meter{display:block;height:3px;background:#1c1c1b;margin-top:7px;border-radius:2px}
+.meter i{display:block;height:100%;background:#fff;border-radius:2px}
+.cm{display:inline-grid;grid-template-columns:repeat(2,auto);gap:2px;font-size:12px}
+.cm span{padding:3px 7px;background:#151514;border-radius:3px;text-align:right}
+.cm span.ok{background:#e8e8e5;color:#000}
+.cap{color:var(--dim);font-size:13px;margin-top:16px;max-width:80ch}
+@media(max-width:900px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.models{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim)}.stack td:empty{display:none}}
+</style>
+<section class="band" id="results"><div class="wrap">
+  <h2>Four networks, two very different tests</h2>
+  <p class="lede">Every model sees 5-band (HSC) or 3-band (Legacy) cutouts after an asinh stretch. The question is how each one treats rotation: a lens rotated by 90° is still a lens.</p>
+  <div class="models" id="models"></div>
+  <div class="tabs" role="tablist" aria-label="Survey">
+    <button class="btn" role="tab" data-s="legacy" aria-pressed="true">DESI Legacy DR10 · 363 test cutouts</button>
+    <button class="btn" role="tab" data-s="eclipse" aria-pressed="false">Euclid ECLIPSE · 2,649 test cutouts</button>
+  </div>
+  <div style="overflow-x:auto"><table class="tbl stack" id="tbl"></table></div>
+  <p class="cap" id="tcap"></p>
+</div></section>
+
+<style>
+.reality{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;border-top:1px solid #fff;padding-top:24px}
+.big div span{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.big b{font-weight:400;font-size:clamp(44px,6.2vw,88px);letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
+.big s{color:var(--dim);font-size:clamp(18px,2vw,26px);text-decoration:none;display:block;margin-top:6px;letter-spacing:-.02em}
+.prose p{color:var(--mute);margin:0 0 16px;max-width:60ch}.prose strong{color:var(--ink);font-weight:500}
+.uda{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:start}
+.hb{display:grid;gap:18px}
+.hb div{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;font-size:14px;color:var(--mute)}
+.hb b{font-weight:500;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.hb .tr{grid-column:1/-1;height:14px;background:#141413;border-radius:3px;position:relative}
+.hb .tr i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:3px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.hb .tr::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px dashed #555}
+@media(max-width:860px){.reality,.uda{grid-template-columns:1fr}}
+</style>
+<section class="band" id="reality"><div class="wrap">
+  <h2>High scores on a curated test. Then the open sky.</h2>
+  <div class="reality">
+    <div class="prose">
+      <p>On the balanced Legacy split every model scored 0.90–0.97 ROC-AUC. Run on <strong>14,684 random field galaxies</strong>, they flagged 67–82% of them as lenses, and 77–90% of bright ellipticals. They had learned “bright elliptical = lens”, not “arc = lens”.</p>
+      <p>The fix was in the data, not the architecture: retrain CompactResNet+D4 with <strong>3,500 all-sky field negatives</strong> across every morphology, then test on 8 shards it never saw.</p>
+      <div class="tabs" role="group" aria-label="Decision threshold" id="tau"></div>
+      <p style="font-size:14px">Bayes precision assumes 1 lens per 1,000 galaxies — roughly the real-sky rate.</p>
+    </div>
+    <div class="big" id="bigs"></div>
+  </div>
+  <div class="uda">
+    <div class="prose">
+      <h2 style="font-size:clamp(26px,3vw,36px)">Teaching a space telescope model to read the ground</h2>
+      <p>A model trained on sharp Euclid images, 0.10″ per pixel, collapses on blurrier ground-based Legacy cutouts at 0.262″ per pixel. Matching the field of view to 10″×10″ and adding unsupervised domain adaptation (DANN + MMD) recovered most of it — <strong>with zero labels from the target survey</strong>.</p>
+    </div>
+    <div class="hb" id="uda"></div>
+  </div>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in}
+.gal img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .5s,transform .8s}
+.gal figure:hover img,.gal figure:focus-within img{filter:none;transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:12px;color:#ddd;display:flex;justify-content:space-between;gap:8px}
+.gal figcaption b{font-weight:500;font-variant-numeric:tabular-nums}
+.foundhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:40px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #fff;padding-top:16px;gap:12px}
+.mini b{font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.04em;display:block}
+.mini span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.foundhead{grid-template-columns:1fr}}
+</style>
+<section class="band" id="found"><div class="wrap">
+  <div class="foundhead">
+    <div><h2>What the equivariant model found</h2><p class="lede" style="margin:0">D4EquivariantResNet scored every unconfirmed Grade C system in Euclid’s first data release. Its top picks also scored above 0.96 in ECLIPSE’s own ensemble. Hover a cutout to see it in colour.</p></div>
+    <div class="mini"><div><b>3,114</b><span>scored ≥ 0.90</span></div><div><b>4,340</b><span>scored ≥ 0.75</span></div><div><b>0.72</b><span>median score</span></div></div>
+  </div>
+  <div class="gal" id="gal"></div>
+  <p class="cap">Euclid DR1 colour cutouts, ranked by model probability P. These are candidates, not confirmed lenses.</p>
+</div></section>
+
+<style>
+.ext{margin-top:20px}
+.figs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.figs figure{flex:0 0 min(560px,82vw);scroll-snap-align:start;margin:0;cursor:zoom-in}
+.figs img{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:#fff;border-radius:12px}
+.figs figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.figs figcaption b{color:var(--ink);font-weight:500;display:block}
+.fnav{display:flex;gap:8px;justify-content:flex-end;margin:-56px 0 18px}
+</style>
+<section class="band" id="validation"><div class="wrap">
+  <h2>Outside checks</h2>
+  <p class="lede">Recall on lens candidates from other teams’ catalogues, never used in training, with a 30″ exclusion buffer. Scores are before the field-negative retraining above.</p>
+  <div style="overflow-x:auto"><table class="tbl stack ext" id="ext"></table></div>
+  <h2 style="margin-top:88px;font-size:clamp(26px,3vw,36px)">Figures from the reports</h2>
+  <div class="fnav"><button class="btn" id="fp" aria-label="Previous figure">←</button><button class="btn" id="fn" aria-label="Next figure">→</button></div>
+  <div class="figs" id="figs"></div>
+</div></section>
+
+<style>
+.run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px)}
+.cmd{position:relative;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--panel)}
+.cmd span{display:block;font-size:13px;color:var(--mute);padding:12px 16px 0}
+.cmd pre{margin:0;padding:8px 92px 14px 16px;font-size:13px;color:#ddd;white-space:pre-wrap;word-break:break-all}
+.cmd button{position:absolute;right:10px;top:10px;font-size:13px;padding:6px 12px;min-height:36px}
+footer{padding:48px max(5vw,16px) 28px;border-top:1px solid var(--line);overflow:hidden}
+footer .fw{font-size:clamp(44px,10.4vw,170px);white-space:nowrap;font-weight:500;letter-spacing:-.07em;line-height:.78;margin:0 0 28px;color:#161615}
+.credits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:16px;border-top:1px solid #fff;padding-top:18px;margin-bottom:56px}
+.credits span{color:var(--mute);font-size:14px}
+.credits ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.credits li{font-size:clamp(20px,2.4vw,32px);letter-spacing:-.02em;line-height:1.1}
+@media(max-width:700px){.credits,.credits ul{grid-template-columns:1fr}}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--dim);font-size:13px}
+@media(max-width:860px){.run{grid-template-columns:1fr}}
+</style>
+<section class="band" id="run"><div class="wrap run">
+  <div><h2>Run it yourself</h2><p class="lede">From the repository root, inside its virtual environment. Training notebooks for Colab T4 GPUs live in <code>notebooks/</code>.</p></div>
+  <div id="cmds"></div>
+</div></section>
+<footer>
+  <div class="credits"><span>Research &amp; build</span><ul><li>Jai Vishal Jaddu</li><li>KV Bhavanish Reddy</li><li>J Jerome Antony</li></ul></div>
+  <p class="fw" aria-hidden="true">Dark Matter Lensing</p>
+  <div class="row"><span>Strong lens finding · HSC-SSP PDR3, DESI Legacy DR10, Euclid DR1 ECLIPSE</span><span>All numbers from <code>reports/</code> in the repository</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<style>
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;padding:4vw;z-index:9;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:82vh;border-radius:10px;background:#fff}
+.lb p{color:#ccc;font-size:14px;text-align:center;margin:14px 0 0}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Figure"><div><img id="lbi" alt=""><p id="lbc"></p></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- WebGL helper ---------- */
+function glProg(cv,frag){
+  const gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:false});
+  if(!gl)return null;
+  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s};
+  const v=sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'),f=sh(gl.FRAGMENT_SHADER,frag);
+  if(!v||!f)return null;
+  const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);gl.useProgram(p);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(p,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  const U={};const u=n=>U[n]||(U[n]=gl.getUniformLocation(p,n));
+  return {gl,u,draw(){gl.viewport(0,0,cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,3)}};
+}
+function fit(cv,max){const d=Math.min(devicePixelRatio||1,max),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
+const NOISE=`
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*vn(p);p=p*2.03+17.1;a*=.5;}return v;}`;
+
+/* ---------- Hero: planet + stars, lensed by a point mass ---------- */
+const sky=$('#sky');
+const H=glProg(sky,`precision highp float;
+uniform vec2 R;uniform float T;uniform vec2 L;uniform vec2 PC;uniform float PR;${NOISE}
+const vec3 LD=vec3(-.3,.32,.9);
+float star(vec2 p,float sc,float th){vec2 g=p*sc,i=floor(g),f=fract(g);float r=h21(i);if(r<th)return 0.;vec2 c=vec2(h21(i+3.1),h21(i+7.7))*.7+.15;float d=length(f-c);float b=(r-th)/(1.-th);float tw=.65+.35*sin(T*(1.+r*2.)+r*80.);return b*tw*exp(-d*d*(260.+400.*(1.-b)));}
+vec3 bg(vec2 p){
+  float s=star(p,34.,.94)*1.6+star(p+5.3,80.,.93)*.9+star(p+9.1,170.,.9)*.55;
+  float neb=pow(fbm(p*1.4+vec2(T*.004,0.)),3.2)*.32+pow(fbm(p*4.+3.),4.)*.12;
+  vec3 col=vec3(s+neb);
+  vec2 q=p-PC;float rr=length(q);
+  if(rr<PR){
+    vec3 n=vec3(q/PR,sqrt(max(0.,1.-dot(q,q)/(PR*PR))));
+    float lam=max(dot(n,normalize(LD)),0.);
+    float c=cos(T*.025),s2=sin(T*.025);vec3 m=vec3(c*n.x+s2*n.z,n.y,-s2*n.x+c*n.z);
+    float lat=asin(clamp(m.y,-1.,1.)),lon=atan(m.z,m.x);
+    float w=fbm(vec2(lon*2.,lat*10.)*1.3);
+    float band=fbm(vec2(lon*1.2+w*1.6,lat*16.+w*2.));
+    float tone=.62+.3*band+.06*sin(lat*24.+w*5.);
+    float shade=.1+1.*pow(lam,.75);
+    col=vec3(tone*shade*(.55+.45*pow(n.z,.5)));
+    col+=vec3(.55)*smoothstep(PR-.006,PR,rr)*(.4+lam);
+  }
+  float e=max(rr-PR,0.);col+=vec3(.75)*exp(-e*34.)*.28*step(PR,rr);
+  return col;
+}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
+  vec2 d=uv-L;float r2=max(dot(d,d),1e-6);
+  const float TE2=.0105;
+  vec3 col=bg(uv-TE2*d/r2);
+  float r=sqrt(r2),RD=.046,aa=1.5/R.y;
+  vec3 n=vec3(d/RD,sqrt(max(0.,1.-r2/(RD*RD))));
+  float lit=max(dot(n,normalize(LD)),0.);
+  vec3 ball=vec3(.012)+vec3(.32)*pow(1.-n.z,2.5)*lit+vec3(.9)*pow(max(dot(reflect(-normalize(LD),n),vec3(0,0,1)),0.),40.)*.25;
+  col=mix(col,ball,smoothstep(RD,RD-aa,r));
+  vec2 M=L+vec2(cos(T*.18+.4)*.085,sin(T*.18+.4)*.03);
+  col=mix(col,vec3(.01),smoothstep(.0105,.0105-aa,length(uv-M)));
+  vec2 vv=gl_FragCoord.xy/R-.5;col*=1.-dot(vv,vv)*.55;
+  col+=(h21(gl_FragCoord.xy+fract(T)*91.)-.5)*.035;
+  gl_FragColor=vec4(pow(max(col,0.),vec3(.95)),1.);
+}`);
+if(H){
+  let L=[0,0],tgt=null,rest=[0,0],t0=performance.now(),vis=true,asp=1;
+  const place=()=>{fit(sky,1.5);asp=sky.width/sky.height;const pr=asp<1?.62:1,edge=asp<1?.06:-.12*asp+.05;rest=[edge-.045,asp<1?.2:.12];if(!tgt)L=rest.slice();H.gl.uniform2f(H.u('PC'),edge-pr,asp<1?.12:-.05);H.gl.uniform1f(H.u('PR'),pr)};
+  const hero=$('.hero');
+  hero.addEventListener('pointermove',e=>{const b=sky.getBoundingClientRect();tgt=[((e.clientX-b.left)-b.width/2)/b.height,(b.height/2-(e.clientY-b.top))/b.height]});
+  hero.addEventListener('pointerleave',()=>tgt=null);
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hero);
+  const ro=new ResizeObserver(place);ro.observe(sky);place();
+  const frame=now=>{
+    if(vis){const g=tgt||rest;L[0]+=(g[0]-L[0])*.06;L[1]+=(g[1]-L[1])*.06;
+      H.gl.uniform2f(H.u('R'),sky.width,sky.height);H.gl.uniform1f(H.u('T'),RM?12:(now-t0)/1000);H.gl.uniform2f(H.u('L'),L[0],L[1]);H.draw();}
+    requestAnimationFrame(frame)};
+  requestAnimationFrame(frame);
+}
+
+/* ---------- Lens playground: SIE + shear on a Sérsic source ---------- */
+const lc=$('#lens');
+const P=glProg(lc,`precision highp float;
+uniform vec2 R;uniform float tE,q,phi,gam,gphi,lightOn,crit,noise,Re,T;uniform vec2 S;${NOISE}
+const float FOV=8.;
+float atanh_(float x){x=clamp(x,-.9999,.9999);return .5*log((1.+x)/(1.-x));}
+vec2 alpha(vec2 x){
+  float c=cos(phi),s=sin(phi);vec2 xr=vec2(c*x.x+s*x.y,-s*x.x+c*x.y);
+  float qq=min(q,.995),f=sqrt(1.-qq*qq),psi=sqrt(qq*qq*xr.x*xr.x+xr.y*xr.y)+1e-6,b=tE/sqrt(qq);
+  vec2 a=b*qq/f*vec2(atan(f*xr.x/psi),atanh_(f*xr.y/psi));
+  a=vec2(c*a.x-s*a.y,s*a.x+c*a.y);
+  float g1=gam*cos(2.*gphi),g2=gam*sin(2.*gphi);
+  return a+vec2(g1*x.x+g2*x.y,g2*x.x-g1*x.y);
+}
+float src(vec2 b){
+  vec2 d=b-S;float c=cos(.6),s=sin(.6);vec2 e=vec2(c*d.x+s*d.y,-s*d.x+c*d.y);
+  float r=length(vec2(e.x,e.y/.65));
+  float I=exp(-1.68*(r/Re-1.))*.35;
+  I+=.9*exp(-dot(d-vec2(.12,.05)*Re*4.,d-vec2(.12,.05)*Re*4.)/(.012*Re*Re*16.));
+  I+=.6*exp(-dot(d+vec2(.1,-.08)*Re*4.,d+vec2(.1,-.08)*Re*4.)/(.008*Re*Re*16.));
+  I*=.75+.5*fbm(e*6./Re);
+  return I;
+}
+void main(){
+  float px=FOV/R.y;vec2 x=(gl_FragCoord.xy-.5*R)*px;
+  vec2 a=alpha(x);float I=src(x-a);
+  vec3 col=vec3(.82,.9,1.)*(1.-exp(-I*1.3));
+  float c=cos(phi),s=sin(phi);vec2 xr=vec2(c*x.x+s*x.y,-s*x.x+c*x.y);float sq=sqrt(min(q,.995));
+  float rl=length(vec2(xr.x*sq,xr.y/sq));
+  float Il=exp(-3.67*(sqrt(rl/.75)-1.))*.11*lightOn;
+  col+=vec3(1.,.93,.84)*(1.-exp(-Il));
+  if(crit>.5){
+    float h=px;vec2 ax=(alpha(x+vec2(h,0.))-a)/h,ay=(alpha(x+vec2(0.,h))-a)/h;
+    float det=(1.-ax.x)*(1.-ay.y)-ax.y*ay.x;
+    float ln=1.-smoothstep(0.,.045,abs(det));
+    col=mix(col,vec3(1.,.55,.35),ln*.85);
+    vec2 d=abs(x-S);col=mix(col,vec3(1.,.55,.35),step(d.x,px*1.2)*step(d.y,.14)+step(d.y,px*1.2)*step(d.x,.14));
+  }
+  if(noise>.5){col+=(vec3(h21(gl_FragCoord.xy+T),h21(gl_FragCoord.xy*1.3+T),h21(gl_FragCoord.xy*.7+T))-.5)*.16+.02;}
+  gl_FragColor=vec4(clamp(col,0.,1.),1.);
+}`);
+const st={te:1.2,q:.75,phi:30,g:.03,re:.22,light:1,crit:0,noise:0,S:[.25,.18]};
+const presets={ring:{te:1.3,q:.92,phi:20,g:.0,re:.2,S:[0,0]},quad:{te:1.25,q:.72,phi:35,g:.04,re:.12,S:[.06,.04]},arc:{te:1.7,q:.8,phi:10,g:.05,re:.3,S:[.55,.45]},double:{te:1.0,q:.85,phi:60,g:.02,re:.15,S:[-.7,.35]}};
+const fmt={te:v=>v.toFixed(2)+'″',q:v=>v.toFixed(2),phi:v=>Math.round(v)+'°',g:v=>v.toFixed(3),re:v=>v.toFixed(2)+'″'};
+let drawLens=()=>{};
+function sync(){
+  for(const k of ['te','q','phi','g','re']){$('#'+k).value=st[k];$('#o-'+k).textContent=fmt[k](st[k])}
+  const b=Math.hypot(st.S[0],st.S[1]);
+  const kind=b<st.te*.08?'Einstein ring — source sits almost exactly behind the deflector':b<st.te*.35?'Multiple images — likely a quad or a broken ring':b<st.te*.9?'Arcs and counter-images':'Mostly a single, mildly stretched image';
+  $('#readout').innerHTML=`<b>${kind}</b><br>Source offset β = ${b.toFixed(2)}″ from the lens centre. HSC pixels are 0.168″, Legacy 0.262″, Euclid 0.10″ — at θ<sub>E</sub> below ~0.6″, ground surveys barely resolve the arcs.`;
+  drawLens();
+}
+if(P){
+  const lab=$('#lab');let vis=false,dirty=true,t=0;
+  drawLens=()=>{dirty=true};
+  const render=()=>{fit(lc,2);const g=P.gl,u=P.u;
+    g.uniform2f(u('R'),lc.width,lc.height);g.uniform1f(u('tE'),st.te);g.uniform1f(u('q'),st.q);g.uniform1f(u('phi'),st.phi*Math.PI/180);
+    g.uniform1f(u('gam'),st.g);g.uniform1f(u('gphi'),st.phi*Math.PI/180+1.1);g.uniform1f(u('Re'),st.re);g.uniform2f(u('S'),st.S[0],st.S[1]);
+    g.uniform1f(u('lightOn'),st.light);g.uniform1f(u('crit'),st.crit);g.uniform1f(u('noise'),st.noise);g.uniform1f(u('T'),t);P.draw()};
+  const loop=()=>{if(vis&&(dirty||st.noise)){t=(t+.37)%50;render();dirty=false}requestAnimationFrame(loop)};
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;dirty=true}).observe(lab);
+  const lro=new ResizeObserver(()=>{dirty=true});lro.observe(lc);
+  let drag=false;
+  const mv=e=>{const b=lc.getBoundingClientRect();st.S=[((e.clientX-b.left)/b.width-.5)*8,(.5-(e.clientY-b.top)/b.height)*8];sync()};
+  lab.addEventListener('pointerdown',e=>{drag=true;lab.setPointerCapture(e.pointerId);mv(e)});
+  lab.addEventListener('pointermove',e=>{if(drag)mv(e)});
+  lab.addEventListener('pointerup',()=>drag=false);lab.addEventListener('pointercancel',()=>drag=false);
+  requestAnimationFrame(loop);
+}else{$('#lab').innerHTML='<p style="padding:24px;color:#888">WebGL is unavailable in this browser, so the lens simulator can’t run.</p>'}
+for(const k of ['te','q','phi','g','re'])$('#'+k).addEventListener('input',e=>{st[k]=+e.target.value;sync()});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{Object.assign(st,JSON.parse(JSON.stringify(presets[b.dataset.p])));sync()}));
+[['light','#t-light'],['crit','#t-crit'],['noise','#t-noise']].forEach(([k,id])=>$(id).addEventListener('click',e=>{st[k]=st[k]?0:1;e.currentTarget.setAttribute('aria-pressed',!!st[k]);sync()}));
+sync();
+
+/* ---------- Pipeline ---------- */
+const steps=[
+ ['Catalogue cross-match','src/data/crossmatch_negatives.py','Positives come from SuGOHI: 1,206 Grade A/B candidates. Negatives are field galaxies cross-matched against every known lens at 2″.',['Anything within 30″ of a known lens is excluded','Splits are spatial blocks by tract or field, so no sky region leaks between train and test','All final test images are real survey cutouts']],
+ ['FITS validation','src/data/validate_fits.py','Each cutout is checked with Astropy before it can enter a manifest.',['Readable, 2-D science extension','Finite-pixel fraction and non-zero variance','Filter headers present for every band (g, r, i, z, y)']],
+ ['Preprocessing','src/data/','Cutouts are centre-padded to 128×128, stretched with asinh to tame bright cores, and normalised per channel using training data only.',['Handles the 121×120 coadd-boundary edge case','Normaliser is fitted on train, frozen for val/test','Stacked into a 5-channel (HSC) or 3-channel (Legacy) tensor']],
+ ['Rotation symmetry (D4)','src/models/equivariant_cnn.py','A lens has no “up”. Two routes: show each image in all 8 rotations and flips during training, or build the symmetry into the convolutions themselves.',['D4 augmentation for CompactResNet, ResNet-18 and LensViT','D4EquivariantResNet needs no augmentation','Equivariance proved the most robust on hard look-alikes']],
+ ['Training','src/training/','Four architectures trained on CPU and Colab T4 GPUs, best checkpoint picked on validation loss.',['Class imbalance handled with pos_weight','Euclid ECLIPSE: 12,354 train / 2,649 val / 2,649 test','12 checkpoints saved in models/']],
+ ['Stress tests','src/simulation/lens_injector.py','Curated test scores aren’t enough. Each model is also run on random sky, synthetic lenses and other teams’ catalogues.',['Field galaxies across DEV / SER / EXP / REX morphologies','500 ray-traced SIE + shear injections with PSF and noise','KiDS DR4, KiDS 2026 and DESI single-fibre lenses']],
+ ['Domain adaptation','src/models/domain_adaptation.py','To move a model between ground and space surveys, fields of view are matched to 10″×10″ and features aligned without target labels.',['DANN adversarial alignment','MMD feature matching','MC-dropout flags uncertain predictions for human review']]];
+$('#steps').innerHTML=steps.map((s,i)=>`<li><details${i?'':' open'}><summary><small>${String(i+1).padStart(2,'0')}</small><span>${s[0]}</span></summary><div class="body"><span></span><p>${s[2]}<br><code style="color:#666;font-size:13px">${s[1]}</code></p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></details></li>`).join('');
+
+/* ---------- Models + results ---------- */
+const glyph={
+ c:'<svg class="glyph" viewBox="0 0 120 54" fill="none" stroke="#fff" stroke-width="1"><rect x="2" y="12" width="20" height="30"/><rect x="30" y="16" width="16" height="22"/><rect x="54" y="20" width="12" height="14"/><path d="M78 27h18M100 27h16"/><circle cx="98" cy="27" r="2" fill="#fff"/></svg>',
+ r:'<svg class="glyph" viewBox="0 0 120 54" fill="none" stroke="#fff" stroke-width="1">'+Array.from({length:9},(_,i)=>`<rect x="${2+i*13}" y="${10+i*1.5}" width="9" height="${34-i*3}"/>`).join('')+'<path d="M8 6C30 0 50 0 72 6" stroke-dasharray="2 3"/></svg>',
+ e:'<svg class="glyph" viewBox="0 0 120 54" fill="none" stroke="#fff" stroke-width="1"><g transform="translate(27 27)">'+Array.from({length:8},(_,i)=>`<path d="M0 0L18 -6" transform="rotate(${i*45})${i%2?' scale(1 -1)':''}"/>`).join('')+'</g><circle cx="27" cy="27" r="22" stroke-dasharray="2 3"/><path d="M60 27h24"/><rect x="90" y="15" width="24" height="24"/></svg>',
+ v:'<svg class="glyph" viewBox="0 0 120 54" fill="none" stroke="#fff" stroke-width="1">'+[0,1,2,3].map(i=>[0,1,2,3].map(j=>`<rect x="${2+i*11}" y="${5+j*11}" width="9" height="9"/>`).join('')).join('')+'<path d="M54 27C70 5 90 5 104 27M54 27C70 49 90 49 104 27"/><circle cx="108" cy="27" r="4"/></svg>'};
+const models=[['CompactResNet','c','702,433','Lightweight residual CNN baseline, trained with D4 augmentation.'],['ResNet-18','r','11,183,297','Deep residual network trained from scratch on 5-channel cutouts.'],['D4EquivariantResNet','e','347k – 1.39M','Rotation and reflection symmetry built into every convolution.'],['LensViT','v','642,114','Convolution + attention hybrid; patches attend to distant arcs.']];
+$('#models').innerHTML=models.map(m=>`<article>${glyph[m[1]]}<h3>${m[0]}</h3><p>${m[3]}</p><div><b>${m[2]}</b><br><span>parameters</span></div></article>`).join('');
+const R={
+ legacy:{cap:'Balanced split, 175 lenses vs 188 non-lenses, threshold 0.5. ResNet-18 was only run on an earlier, skewed split and is left out. High scores here did not survive the open sky — see below.',rows:[
+  ['CompactResNet + D4',.9459,.9315,.8639,[146,17,29,171]],['D4EquivariantResNet',.9008,.9020,.8164,[149,41,26,147]],['LensViT + D4',.9703,.9686,.8982,[150,9,25,179]]]},
+ eclipse:{cap:'2,273 Grade A/B lenses vs 376 Grade X systems: real look-alikes that fooled five earlier ECLIPSE networks and citizen scientists. The equivariant model halved false positives with 8× fewer parameters than ResNet-18.',rows:[
+  ['CompactResNet + D4',.7726,.9449,.9231,[2197,290,76,86]],['ResNet-18 + D4',.8128,.9594,.9149,[2079,193,194,183]],['D4EquivariantResNet',.8981,.9808,.9251,[2076,139,197,237]],['LensViT + D4',.7365,.9390,.9038,[2094,267,179,109]]]}};
+function table(k){
+  const d=R[k],best=[1,2,3].map(i=>Math.max(...d.rows.map(r=>r[i])));
+  const cell=(v,i)=>`<td class="${v===best[i-1]?'best':''}">${v.toFixed(3)}<span class="meter"><i style="width:${v*100}%"></i></span></td>`;
+  $('#tbl').innerHTML=`<thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>F1</th><th>TP · FP / FN · TN</th></tr></thead><tbody>${d.rows.map(r=>`<tr><td>${r[0]}</td>${cell(r[1],1)}${cell(r[2],2)}${cell(r[3],3)}<td><span class="cm"><span class="ok">${r[4][0].toLocaleString()}</span><span>${r[4][1]}</span><span>${r[4][2]}</span><span class="ok">${r[4][3]}</span></span></td></tr>`).join('')}</tbody>`;
+  $('#tcap').textContent=d.cap;
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>table(b.dataset.s)));
+table('legacy');
+
+/* ---------- Field reality check ---------- */
+const TAU={'0.50':{tpr:[83.4,92.0],fpr:[74.0,26.73],bp:[.11,.34]},'0.90':{tpr:[64.6,76.0],fpr:[61.3,11.21],bp:[.11,.67]},'0.95':{tpr:[57.7,63.4],fpr:[56.8,7.01],bp:[.10,.90]}};
+function tau(k){
+  const d=TAU[k];
+  $('#bigs').innerHTML=[['Field false-positive rate',d.fpr,'%'],['Lens recall',d.tpr,'%'],['Bayes precision',d.bp,'%'],['False alarms cut',[0,d.fpr[0]/d.fpr[1]],'×']].map(([l,v,u],i)=>`<div><span>${l}</span><b>${i===3?v[1].toFixed(1):i===2?v[1].toFixed(2):v[1]}${u}</b><s>${i===3?'fewer false alarms on the open sky':'was '+(i===2?v[0].toFixed(2):v[0])+u}</s></div>`).join('');
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));
+}
+$('#tau').innerHTML=Object.keys(TAU).map(k=>`<button class="btn" data-t="${k}">τ = ${k}</button>`).join('');
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>tau(b.dataset.t)));
+tau('0.95');
+const uda=[['Euclid → Legacy, zero-shot',.316],['+ 10″×10″ field-of-view matching',.3705],['+ DANN + MMD adaptation',.8157]];
+$('#uda').innerHTML=uda.map(u=>`<div><span>${u[0]}</span><b>${u[1].toFixed(3)}</b><span class="tr"><i data-w="${u[1]*100}" style="width:0"></i></span></div>`).join('')+'<p class="cap" style="margin:0">Target ROC-AUC on 363 Legacy cutouts. Dashed line marks 0.5, a coin flip.</p>';
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){document.querySelectorAll('#uda i').forEach(i=>i.style.width=i.dataset.w+'%');o.disconnect()}},{threshold:.4}).observe($('#uda'));
+
+/* ---------- Discoveries ---------- */
+const gc=[['L015562','0.9999'],['L023978','0.9995'],['L017578','0.9995'],['L005506','0.9995'],['L019402','0.9995'],['L001225','0.9995'],['L020357','0.9994'],['L006782','0.9994']];
+$('#gal').innerHTML=gc.map((g,i)=>`<figure tabindex="0" data-src="img/gc${i+1}.jpg" data-cap="EUCL-DR1-${g[0]} · model probability ${g[1]}"><img src="img/gc${i+1}.jpg" alt="Euclid cutout of candidate EUCL-DR1-${g[0]}" loading="lazy"><figcaption><span>#${i+1} ${g[0]}</span><b>P ${g[1]}</b></figcaption></figure>`).join('');
+
+/* ---------- External validation + figures ---------- */
+const ext=[['KiDS DR4 high-quality','45','75.6%','77.8%','80.0%'],['KiDS 2026 Grade A/B','49','77.5%','85.7%','79.6%'],['DESI single-fibre (spectroscopic)','49','85.7%','91.8%','73.5%']];
+$('#ext').innerHTML=`<thead><tr><th>External catalogue</th><th>n</th><th>CompactResNet+D4</th><th>D4Equivariant</th><th>LensViT+D4</th></tr></thead><tbody>${ext.map(r=>{const m=Math.max(...r.slice(2).map(parseFloat));return `<tr>${r.map((c,i)=>`<td class="${i>1&&parseFloat(c)===m?'best':''}">${c}</td>`).join('')}</tr>`}).join('')}</tbody>`;
+const figs=[['legacy_completeness_vs_theta_e','Synthetic completeness vs Einstein radius','500 injected lenses: the equivariant model generalised 2.6–4.8× better to arcs around ordinary galaxies.'],['eclipse_contaminant_and_completeness','ECLIPSE contaminants and completeness','Raising τ to 0.90 cuts Grade X false positives from 37% to 14.6% at 96.9% precision.'],['cross_survey_transfer','Zero-shot transfer between surveys','Ground → space and space → ground both collapse before adaptation.'],['legacy_false_positives_audit','False-positive audit','What the models confuse for lenses on the open sky.'],['class_montage','Lenses and non-lenses','Example cutouts from each class.']];
+$('#figs').innerHTML=figs.map(f=>`<figure tabindex="0" data-src="img/${f[0]}.jpg" data-cap="${esc(f[1])}"><img src="img/${f[0]}.jpg" alt="${esc(f[1])}" loading="lazy"><figcaption><b>${f[1]}</b>${f[2]}</figcaption></figure>`).join('');
+const fs=$('#figs'),step=d=>fs.scrollBy({left:d*fs.firstElementChild.offsetWidth+d*16,behavior:RM?'auto':'smooth'});
+$('#fp').addEventListener('click',()=>step(-1));$('#fn').addEventListener('click',()=>step(1));
+fs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const lb=$('#lb'),open=f=>{$('#lbi').src=f.dataset.src;$('#lbi').alt=f.dataset.cap;$('#lbc').textContent=f.dataset.cap;lb.classList.add('on')};
+document.addEventListener('click',e=>{const f=e.target.closest('figure[data-src]');if(f)open(f)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on');const f=e.target.closest&&e.target.closest('figure[data-src]');if(f&&e.key==='Enter')open(f)});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+
+/* ---------- Commands ---------- */
+const cmds=[['Run the test suite','PYTHONPATH=. .venv/bin/python -m unittest discover tests -v'],['Validate FITS cutouts','PYTHONPATH=. .venv/bin/python src/data/validate_fits.py --dir data/images/positive --out data/manifests/fits_validation.csv'],['Cross-match the negative pool','PYTHONPATH=. .venv/bin/python src/data/crossmatch_negatives.py --neg-csv data/raw/1067711.csv.gz --sugohi-csv data/raw/sugohi_grade_A_B_candidates.csv --out data/manifests/negative_candidates.csv --threshold 2.0'],['Render multi-band + RGB panels','.venv/bin/python visualize_lenses.py --folder data/images/positive --output data/images/positive/pilot_grid.png']];
+$('#cmds').innerHTML=cmds.map((c,i)=>`<div class="cmd"><span>${c[0]}</span><pre id="c${i}">${esc(c[1])}</pre><button class="btn" data-c="${i}">Copy</button></div>`).join('');
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#c'+b.dataset.c).textContent);b.textContent='Copied'}catch(e){b.textContent='Select text'}setTimeout(()=>b.textContent='Copy',1600)}));
+}
+</script>
+<script src="pipeline.js"></script>
+<script src="evaluate.js"></script>
+</body>
+</html>
