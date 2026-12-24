@@ -10,7 +10,7 @@ cleaned candidate negative pool to data/manifests/negative_candidates.csv.
 
 import argparse
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, Tuple, Union
 
 import numpy as np
 import pandas as pd

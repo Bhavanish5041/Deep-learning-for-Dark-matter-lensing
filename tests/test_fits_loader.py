@@ -3,6 +3,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 from astropy.io import fits

@@ -1,0 +1,74 @@
+{
+  "kids_dr4_hq": {
+    "unseen_queried": 50,
+    "valid_cutouts": 45,
+    "models": {
+      "CompactResNet+D4": {
+        "recall_at_0_50": 0.7556,
+        "recall_at_0_25": 0.8222,
+        "median_prob": 0.9443,
+        "mean_prob": 0.7346
+      },
+      "D4EquivariantResNet": {
+        "recall_at_0_50": 0.7778,
+        "recall_at_0_25": 0.8222,
+        "median_prob": 0.9747,
+        "mean_prob": 0.7504
+      },
+      "LensViT+D4": {
+        "recall_at_0_50": 0.8,
+        "recall_at_0_25": 0.8222,
+        "median_prob": 0.9772,
+        "mean_prob": 0.7779
+      }
+    }
+  },
+  "kids_2026_grade_AB": {
+    "unseen_queried": 50,
+    "valid_cutouts": 49,
+    "models": {
+      "CompactResNet+D4": {
+        "recall_at_0_50": 0.7755,
+        "recall_at_0_25": 0.8571,
+        "median_prob": 0.9946,
+        "mean_prob": 0.794
+      },
+      "D4EquivariantResNet": {
+        "recall_at_0_50": 0.8571,
+        "recall_at_0_25": 0.9388,
+        "median_prob": 0.9715,
+        "mean_prob": 0.8227
+      },
+      "LensViT+D4": {
+        "recall_at_0_50": 0.7959,
+        "recall_at_0_25": 0.8367,
+        "median_prob": 0.9623,
+        "mean_prob": 0.7689
+      }
+    }
+  },
+  "desi_single_fiber": {
+    "unseen_queried": 50,
+    "valid_cutouts": 49,
+    "models": {
+      "CompactResNet+D4": {
+        "recall_at_0_50": 0.8571,
+        "recall_at_0_25": 0.8776,
+        "median_prob": 0.9969,
+        "mean_prob": 0.8191
+      },
+      "D4EquivariantResNet": {
+        "recall_at_0_50": 0.9184,
+        "recall_at_0_25": 0.9592,
+        "median_prob": 0.9967,
+        "mean_prob": 0.8738
+      },
+      "LensViT+D4": {
+        "recall_at_0_50": 0.7347,
+        "recall_at_0_25": 0.8367,
+        "median_prob": 0.978,
+        "mean_prob": 0.7412
+      }
+    }
+  }
+}

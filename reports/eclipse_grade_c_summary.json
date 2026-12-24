@@ -1,0 +1,101 @@
+{
+  "total_grade_c_scored": 9010,
+  "count_ge_0_90": 3114,
+  "count_ge_0_75": 4340,
+  "count_ge_0_50": 5537,
+  "median_prob": 0.7185,
+  "corr_with_expert_score": 0.2254,
+  "corr_with_ensemble_score": 0.3742,
+  "top_10_candidates": [
+    {
+      "candidate_id": "EUCL-DR1-L015562",
+      "ra": 92.0831792367,
+      "dec": -27.4322997354,
+      "pred_prob": 0.9999197721481323,
+      "Expert_Score": 1.0703722461259917,
+      "Ensemble_score": 0.9999699109728246,
+      "SWC_score": 0.9999999989261594
+    },
+    {
+      "candidate_id": "EUCL-DR1-L023978",
+      "ra": 214.0746823848,
+      "dec": 73.4492158402,
+      "pred_prob": 0.9995301961898804,
+      "Expert_Score": 1.1719611618172006,
+      "Ensemble_score": 0.9984765515172536,
+      "SWC_score": 0.9999999846392704
+    },
+    {
+      "candidate_id": "EUCL-DR1-L017578",
+      "ra": 50.8231022196,
+      "dec": -49.3289407629,
+      "pred_prob": 0.9995273351669312,
+      "Expert_Score": 1.0514426078421404,
+      "Ensemble_score": 0.968106448863436,
+      "SWC_score": 0.9997378790145504
+    },
+    {
+      "candidate_id": "EUCL-DR1-L005506",
+      "ra": 70.6911686224,
+      "dec": -49.4157202621,
+      "pred_prob": 0.9995130300521851,
+      "Expert_Score": 1.4254943611122215,
+      "Ensemble_score": 0.9707512386458989,
+      "SWC_score": 0.9999999988894648
+    },
+    {
+      "candidate_id": "EUCL-DR1-L019402",
+      "ra": 19.6056113258,
+      "dec": -60.4895276874,
+      "pred_prob": 0.9995125532150269,
+      "Expert_Score": 1.3356143394578723,
+      "Ensemble_score": 0.9988368137451012,
+      "SWC_score": 0.0766037292245565
+    },
+    {
+      "candidate_id": "EUCL-DR1-L001225",
+      "ra": 48.18290467317777,
+      "dec": -40.409648373833335,
+      "pred_prob": 0.9994516968727112,
+      "Expert_Score": 1.0907654592799143,
+      "Ensemble_score": 0.9999686904468932,
+      "SWC_score": 0.9999999981670928
+    },
+    {
+      "candidate_id": "EUCL-DR1-L020357",
+      "ra": 79.7205944058,
+      "dec": -59.9153035093,
+      "pred_prob": 0.9994286894798279,
+      "Expert_Score": 0.8901661065681126,
+      "Ensemble_score": 0.9874084946614666,
+      "SWC_score": 1.0466251539473972e-05
+    },
+    {
+      "candidate_id": "EUCL-DR1-L006782",
+      "ra": 27.9675300752,
+      "dec": -47.2666676327,
+      "pred_prob": 0.9993946552276611,
+      "Expert_Score": 1.2623499607913289,
+      "Ensemble_score": 0.9926368961044776,
+      "SWC_score": 0.9999999557889432
+    },
+    {
+      "candidate_id": "EUCL-DR1-L018499",
+      "ra": 50.5286362297,
+      "dec": -62.24694957,
+      "pred_prob": 0.9993797540664673,
+      "Expert_Score": 0.7322459464645964,
+      "Ensemble_score": 0.9995558232638052,
+      "SWC_score": 0.9629225571537644
+    },
+    {
+      "candidate_id": "EUCL-DR1-L013643",
+      "ra": 225.3474252833,
+      "dec": 73.2410268529,
+      "pred_prob": 0.9993399977684021,
+      "Expert_Score": 0.998814944945624,
+      "Ensemble_score": 0.9966891285434012,
+      "SWC_score": 0.0823241648581457
+    }
+  ]
+}

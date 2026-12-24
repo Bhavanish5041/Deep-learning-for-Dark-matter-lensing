@@ -1,0 +1,127 @@
+{
+  "arch": "vit",
+  "manifest": "data/euclid_eclipse/manifests/eclipse_dataset_manifest.csv",
+  "device": "cuda",
+  "augment_d4": true,
+  "pos_weight": 0.1714,
+  "train_counts": {
+    "total": 12354,
+    "pos": 10546,
+    "neg": 1808
+  },
+  "val_count": 2649,
+  "test_counts": {
+    "total": 2649,
+    "pos": 2273,
+    "neg": 376
+  },
+  "best_epoch": 6,
+  "best_val_loss": 0.45727,
+  "test_loss": 0.45136,
+  "test_metrics": {
+    "tn": 109,
+    "fp": 267,
+    "fn": 179,
+    "tp": 2094,
+    "accuracy": 0.8316345790864477,
+    "precision": 0.8869123252858958,
+    "recall": 0.9212494500659921,
+    "f1": 0.9037548554164868,
+    "roc_auc": 0.7365067255759096,
+    "pr_auc": 0.9389905330771795,
+    "threshold": 0.5
+  },
+  "top_false_positives": [
+    {
+      "candidate_id": "EUCL-DR1-L003325",
+      "ra": 82.8557432742,
+      "dec": -56.4917066381,
+      "predicted_prob": 0.83083
+    },
+    {
+      "candidate_id": "EUCL-DR1-L020294",
+      "ra": 69.8166862618,
+      "dec": -58.5508218776,
+      "predicted_prob": 0.82803
+    },
+    {
+      "candidate_id": "EUCL-DR1-L005992",
+      "ra": 72.8285858824,
+      "dec": -42.5440144424,
+      "predicted_prob": 0.82232
+    },
+    {
+      "candidate_id": "EUCL-DR1-L021457",
+      "ra": 35.3558006948,
+      "dec": -35.0018582035,
+      "predicted_prob": 0.81358
+    },
+    {
+      "candidate_id": "EUCL-DR1-L021585",
+      "ra": 58.283377358,
+      "dec": -33.541674395,
+      "predicted_prob": 0.81274
+    },
+    {
+      "candidate_id": "EUCL-DR1-L019686",
+      "ra": 47.5300763834,
+      "dec": -64.3893954188,
+      "predicted_prob": 0.81162
+    },
+    {
+      "candidate_id": "EUCL-DR1-L024010",
+      "ra": 66.952870767,
+      "dec": -27.1116057228,
+      "predicted_prob": 0.80952
+    },
+    {
+      "candidate_id": "EUCL-DR1-L026254",
+      "ra": 199.3149178263,
+      "dec": 66.4867393558,
+      "predicted_prob": 0.80831
+    },
+    {
+      "candidate_id": "EUCL-DR1-L019790",
+      "ra": 64.4173898905,
+      "dec": -59.1464876165,
+      "predicted_prob": 0.80169
+    },
+    {
+      "candidate_id": "EUCL-DR1-L022231",
+      "ra": 65.5213363365,
+      "dec": -43.7223943532,
+      "predicted_prob": 0.7983
+    },
+    {
+      "candidate_id": "EUCL-DR1-L020174",
+      "ra": 2.5536779204,
+      "dec": -64.0526371162,
+      "predicted_prob": 0.79812
+    },
+    {
+      "candidate_id": "EUCL-DR1-L026430",
+      "ra": 197.2184504677,
+      "dec": 64.7484700172,
+      "predicted_prob": 0.79765
+    },
+    {
+      "candidate_id": "EUCL-DR1-L024807",
+      "ra": 220.6224791258,
+      "dec": 70.000691278,
+      "predicted_prob": 0.79584
+    },
+    {
+      "candidate_id": "EUCL-DR1-L023383",
+      "ra": 42.05621840922653,
+      "dec": -48.27629588534444,
+      "predicted_prob": 0.79581
+    },
+    {
+      "candidate_id": "EUCL-DR1-L004052",
+      "ra": 87.1098952858,
+      "dec": -45.0561828635,
+      "predicted_prob": 0.7956
+    }
+  ],
+  "runtime_seconds": 388.19
+}
