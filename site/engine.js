@@ -138,7 +138,7 @@ function vit(t, o, W) {
   return { c: D, h: 1, w: 1, d: pooled };
 }
 
-function forward(M, x) {
+function forward(M, x, trace) {
   const W = M.W, T = { in: { c: M.g.in_ch, h: M.g.size, w: M.g.size, d: x } };
   let last;
   for (const o of M.g.ops) {
@@ -163,9 +163,8 @@ function forward(M, x) {
       y = { c: 1, h: 1, w: 1, d: new Float32Array([s]) };
     } else if (o.op === 'vit') y = vit(t, o, W);
     T[o.y] = y; last = y;
-    // free tensors no longer referenced later is unnecessary at this scale; GC handles it
   }
-  return last.d[0];
+  return trace ? T : last.d[0];
 }
 
 function rot90(x, C, S) { // np.rot90(k=1, axes=(-2,-1)): out[i][j] = in[j][S-1-i]
@@ -174,7 +173,9 @@ function rot90(x, C, S) { // np.rot90(k=1, axes=(-2,-1)): out[i][j] = in[j][S-1-
   return out;
 }
 
-self.onmessage = e => {
+const IN_WORKER = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+if (!IN_WORKER) self.DMLEngine = { half2float, forward, conv, maxpool, gelu };
+if (IN_WORKER) self.onmessage = e => {
   const m = e.data;
   try {
     if (m.type === 'load') {

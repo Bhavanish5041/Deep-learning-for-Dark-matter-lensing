@@ -71,6 +71,7 @@ h2{font-weight:500;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spac
     <div class="reach">Drop your own cutouts and get a full evaluation from nine trained networks.</div>
     <ul class="svc">
       <li><a href="#evaluate">Evaluate your data</a></li>
+      <li><a href="#explain">Inside the network</a></li>
       <li><a href="#pipeline">Data pipeline</a></li>
       <li><a href="#results">Model benchmarks</a></li>
       <li><a href="#reality">Field reality check</a></li>
@@ -299,6 +300,125 @@ textarea.sel{font:13px/1.4 "JetBrains Mono",monospace;min-height:84px;resize:ver
   <div style="text-align:center;margin-top:18px"><button class="btn" id="more" hidden>Show more</button></div>
   <div class="exp"><button class="btn" id="cpcsv">Copy per-cutout CSV</button><button class="btn" id="cpjson">Copy metrics JSON</button></div>
   <ul class="notes" id="notes"></ul>
+</div></section>
+
+<style>
+.xp-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:28px}
+.xp-head p{color:var(--mute);margin:0;font-size:17px}
+.xp-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.xp-picks{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.xp-picks button{flex:none;width:52px;height:52px;padding:0;border:1px solid #2a2a28;border-radius:10px;overflow:hidden;cursor:pointer;background:#000}
+.xp-picks button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #fff}
+.xp-picks img{width:100%;height:100%;object-fit:cover;display:block}
+.xp-model{margin-left:auto;font-size:13px;color:var(--dim)}
+.strip-wrap{position:relative;border:1px solid #222220;border-radius:18px;background:#090909;overflow-x:auto;overflow-y:hidden}
+.strip{position:relative;display:flex;gap:26px;padding:16px 18px 14px;width:max-content;min-width:100%}
+.strip svg.links{position:absolute;inset:0;pointer-events:none}
+.col{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;z-index:1}
+.col h5{margin:0 0 2px;font-weight:500;font-size:11px;color:#bdbdba;text-align:center;line-height:1.2;width:62px;height:28px;display:flex;align-items:flex-end;justify-content:center}
+.col small{font-size:10px;color:var(--dim);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.col canvas{width:44px;height:44px;image-rendering:pixelated;border-radius:4px;background:#000;cursor:pointer;outline:1px solid #2a2a28;transition:outline-color .15s,transform .15s}
+.col canvas:hover{outline-color:#888}
+.col canvas.sel{outline:2px solid #fff;transform:scale(1.08)}
+.col.inp canvas{width:56px;height:56px}
+.col .vec{width:20px;border-radius:3px;overflow:hidden;outline:1px solid #2a2a28;cursor:pointer}
+.col .vec i{display:block;height:3px}
+.col .out{width:62px;text-align:center;cursor:pointer}
+.col .out b{display:block;font-size:24px;font-weight:500;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.col .out span{font-size:11px;color:var(--mute)}
+.xp-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.xcard{border:1px solid #222220;border-radius:18px;background:#0a0a0a;padding:16px}
+.xcard h4{margin:0 0 4px;font-weight:500;font-size:16px}
+.xcard .sub{color:var(--dim);font-size:13px;margin:0 0 12px}
+.incv{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#000;touch-action:none}
+.incv canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.incv.brush{cursor:crosshair}
+.pbig{display:flex;align-items:baseline;gap:10px;margin:12px 0 4px}
+.pbig b{font-size:44px;font-weight:400;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.pbig span{color:var(--mute);font-size:14px}
+.pmeter{height:6px;background:#1c1c1b;border-radius:4px;overflow:hidden;margin-bottom:8px}.pmeter i{display:block;height:100%;background:#fff;transition:width .3s}
+.xtools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.xtools .btn{font-size:13px;padding:8px 12px;min-height:40px}
+.det{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:18px}
+.bigmap{position:relative;width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#000;cursor:crosshair}
+.bigmap canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.rows{display:grid;gap:8px}
+.rowx{display:grid;grid-template-columns:52px 52px 52px minmax(0,1fr);gap:10px;align-items:center;font-size:12px;color:var(--mute)}
+.rowx canvas{width:52px;height:52px;image-rendering:pixelated;border-radius:4px;background:#000;outline:1px solid #2a2a28}
+.rowx .val{font-variant-numeric:tabular-nums}
+.rowx .val b{color:var(--ink);font-weight:500;font-size:14px}
+.rowx .bar{height:4px;background:#1c1c1b;border-radius:2px;margin-top:5px;position:relative}
+.rowx .bar i{position:absolute;top:0;bottom:0;border-radius:2px}
+.rowh{display:grid;grid-template-columns:52px 52px 52px minmax(0,1fr);gap:10px;font-size:11px;color:var(--dim)}
+.eq{margin-top:12px;border-top:1px solid #222220;padding-top:12px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.7}
+.eq b{color:var(--ink);font-weight:500}
+.learn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.learn div{border:1px solid #1f1f1e;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mute)}
+.learn b{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-bottom:4px}
+.xp-load{color:var(--mute);font-size:14px;padding:10px 0}
+.exp{position:relative;padding:14px 18px 18px;min-width:760px}
+.exp[hidden]{display:none}
+.exp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.exp-bar h5{margin:0 12px 0 0;font-weight:500;font-size:15px;color:var(--ink)}
+.exp-bar .btn{font-size:13px;padding:7px 12px;min-height:38px}
+.exp-bar .pos{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:auto}
+.exp-stage{position:relative}
+.exp-stage svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.exp-stage svg .flow{animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.tile{position:absolute;border-radius:5px;overflow:hidden;background:#000;outline:1px solid #2c2c2a}
+.tile canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.tile .win{position:absolute;border:1.5px solid #ff8c5a;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none}
+.tile .cell{position:absolute;outline:1.5px solid #ff8c5a;pointer-events:none}
+.tlab{position:absolute;font-size:10.5px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chead{position:absolute;top:0;font-size:12px;color:#cfcfcc;text-align:center;line-height:1.25}
+.chead small{display:block;color:var(--dim);font-size:10.5px}
+.node{position:absolute;display:grid;place-items:center;border-radius:50%;border:1.5px solid #bdbdba;background:#0d0d0d;color:#e8e8e5;font-size:15px;font-weight:600}
+.node.pill{border-radius:999px;font-size:11px;font-weight:500;padding:0 10px}
+.nlab{position:absolute;font-size:11px;color:var(--mute);text-align:center;line-height:1.3}
+.legend2{position:absolute;height:6px;border-radius:3px}
+.legend2+.tlab{margin-top:2px}
+.xp-credit{font-size:12px;color:var(--dim);margin-top:14px}
+
+@media(max-width:980px){.xp-grid,.xp-head{grid-template-columns:1fr}.learn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.det{grid-template-columns:1fr}.xp-model{margin-left:0}}
+</style>
+<section class="band" id="explain"><div class="wrap">
+  <div class="xp-head">
+    <h2>See inside the network</h2>
+    <p>Every layer of the trained Euclid CompactResNet, computed live in your browser. Click any feature map to see the convolution that made it, hover to slide the kernel, and paint over the arcs to watch the lens probability fall.</p>
+  </div>
+  <div class="xp-bar">
+    <div class="xp-picks" id="xpPicks" role="group" aria-label="Choose an input cutout"></div>
+    <button class="btn" id="xpUp">Upload an image</button><input type="file" id="xpFile" accept="image/*" hidden>
+    <span class="xp-model">Euclid CompactResNet + D4 · 702,433 parameters · BatchNorm folded into each convolution</span>
+  </div>
+  <div class="strip-wrap" id="xpWrap"><div class="strip" id="xpStrip"><p class="xp-load" id="xpLoad">Scroll here to load the model…</p></div><div class="exp" id="xpExp" hidden></div></div>
+  <p class="cap" style="margin-top:8px">17 layers from input to output; scroll sideways to see them all. Each column shows the 8 most active feature maps for the current image, brightest = strongest response. Click a map to watch how it is computed.</p>
+  <div class="xp-grid">
+    <div class="xcard">
+      <h4>Input</h4>
+      <p class="sub">128 × 128 RGB, as the network sees it</p>
+      <div class="incv" id="xpIn"><canvas id="xpImg" width="128" height="128"></canvas><canvas id="xpCam" width="128" height="128" style="opacity:0"></canvas></div>
+      <div class="pbig"><b id="xpP">–</b><span>lens probability</span></div>
+      <div class="pmeter"><i id="xpPm" style="width:0"></i></div>
+      <div class="xtools">
+        <button class="btn" id="xpBrush" aria-pressed="false">Erase brush</button>
+        <button class="btn" id="xpCamB" aria-pressed="false">Where it looks</button>
+        <button class="btn" id="xpReset">Reset</button>
+      </div>
+      <p class="sub" id="xpHint" style="margin:10px 0 0">Turn on the brush and paint over the arcs.</p>
+    </div>
+    <div class="xcard" id="xpDet" aria-live="polite"></div>
+  </div>
+  <div class="learn">
+    <div><b>Convolution</b>A small grid of learned weights slides over every input channel; the weighted sums are added up, plus a bias.</div>
+    <div><b>ReLU</b>Negative sums become zero, so each map only lights up where its pattern is present.</div>
+    <div><b>Max pooling</b>Keeps the largest value in each window, halving the map size while keeping strong responses.</div>
+    <div><b>Residual skip</b>Each block adds its input back to its output, which keeps deep networks easy to train.</div>
+    <div><b>Pooling + sigmoid</b>Each final map is averaged, weighted and summed into one score; the sigmoid turns it into a probability.</div>
+  </div>
+  <p class="xp-credit">Interaction design inspired by <a href="https://poloclub.github.io/cnn-explainer/">CNN Explainer</a> (Z. J. Wang <i>et al.</i>, IEEE TVCG 2020; MIT License, © 2020 Polo Club of Data Science). This visualization is an independent implementation for our network.</p>
 </div></section>
 
 <style>
@@ -731,5 +851,7 @@ document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',asyn
 </script>
 <script src="pipeline.js"></script>
 <script src="evaluate.js"></script>
+<script src="engine.js"></script>
+<script src="explainer.js"></script>
 </body>
 </html>
