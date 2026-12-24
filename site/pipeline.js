@@ -483,5 +483,5 @@ function metrics(p, y, t) {
   return m;
 }
 
-window.DML = { fetchSample, MODELS, unpackInputs, buildSamples, fitNormalizer, prepare, fitShape, thumb, fetchModel, Runner, metrics, sig, GRAPH };
+window.DML = { BUF, fetchSample, MODELS, unpackInputs, buildSamples, fitNormalizer, prepare, fitShape, thumb, fetchModel, Runner, metrics, sig, GRAPH };
 })();
